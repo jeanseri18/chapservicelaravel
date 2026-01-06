@@ -1,0 +1,697 @@
+@extends('layouts.admin')
+
+@section('page-title', 'Créer un Service')
+
+@section('content')
+<style>
+    .page-header-form {
+        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(47, 30, 111, 0.2);
+    }
+
+    .breadcrumb-custom {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 10px 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .breadcrumb-custom a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .breadcrumb-custom a:hover {
+        color: #F75508;
+    }
+
+    .breadcrumb-custom i {
+        font-size: 11px;
+    }
+
+    .page-header-form h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .page-header-form p {
+        opacity: 0.9;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .header-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(247, 85, 8, 0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #F75508;
+    }
+
+    .btn-back {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 500;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-back:hover {
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        transform: translateX(-4px);
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        border: none;
+        overflow: hidden;
+    }
+
+    .form-card-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 24px 30px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .form-card-header h3 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        color: #2F1E6F;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-card-header p {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: #6c757d;
+    }
+
+    .form-card-body {
+        padding: 30px;
+    }
+
+    .form-section {
+        margin-bottom: 32px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .form-section:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .form-section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2F1E6F;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-section-title i {
+        color: #F75508;
+    }
+
+    .form-group-modern {
+        margin-bottom: 24px;
+    }
+
+    .form-label-modern {
+        font-weight: 600;
+        color: #2F1E6F;
+        margin-bottom: 8px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .required-star {
+        color: #dc3545;
+        font-size: 16px;
+    }
+
+    .form-hint {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .form-hint i {
+        font-size: 11px;
+    }
+
+    .form-control-modern {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+
+    .form-control-modern:focus {
+        outline: none;
+        border-color: #F75508;
+        box-shadow: 0 0 0 4px rgba(247, 85, 8, 0.1);
+        background: white;
+    }
+
+    .form-control-modern.is-invalid {
+        border-color: #dc3545;
+        background: #fff5f5;
+    }
+
+    .form-control-modern.is-invalid:focus {
+        box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+    }
+
+    .invalid-feedback {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+        color: #dc3545;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .invalid-feedback::before {
+        content: '\f06a';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+    }
+
+    .char-counter {
+        font-size: 12px;
+        color: #6c757d;
+        text-align: right;
+        margin-top: 6px;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 56px;
+        height: 30px;
+    }
+
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #ccc;
+        transition: 0.4s;
+        border-radius: 30px;
+    }
+
+    .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 22px;
+        width: 22px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+        background: linear-gradient(135deg, #28a745 0%, #20873a 100%);
+    }
+
+    .toggle-switch input:checked + .toggle-slider:before {
+        transform: translateX(26px);
+    }
+
+    .status-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #f8f9fa;
+        padding: 16px 20px;
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    .status-option:hover {
+        background: white;
+        border-color: #F75508;
+    }
+
+    .status-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .status-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        background: rgba(247, 85, 8, 0.1);
+        color: #F75508;
+    }
+
+    .status-text h4 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #2F1E6F;
+    }
+
+    .status-text p {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: #6c757d;
+    }
+
+    /* Form Actions */
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        padding-top: 24px;
+        border-top: 2px solid #e9ecef;
+        margin-top: 32px;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #F75508 0%, #e04400 100%);
+        color: white;
+        border: none;
+        padding: 14px 32px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 15px rgba(247, 85, 8, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(247, 85, 8, 0.4);
+    }
+
+    .btn-submit i {
+        font-size: 16px;
+    }
+
+    .btn-cancel {
+        background: white;
+        color: #6c757d;
+        border: 2px solid #e9ecef;
+        padding: 14px 32px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .btn-cancel:hover {
+        background: #f8f9fa;
+        border-color: #6c757d;
+        color: #495057;
+    }
+
+    /* Tips Card */
+    .tips-card {
+        background: linear-gradient(135deg, #fff9e6 0%, #fff3d4 100%);
+        border: 2px solid #ffc107;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 24px;
+    }
+
+    .tips-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .tips-icon {
+        width: 32px;
+        height: 32px;
+        background: #ffc107;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 16px;
+    }
+
+    .tips-header h4 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #856404;
+    }
+
+    .tips-content {
+        font-size: 13px;
+        color: #856404;
+        line-height: 1.6;
+    }
+
+    .tips-content ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+    }
+
+    .tips-content li {
+        margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+        .page-header-form {
+            padding: 20px;
+        }
+
+        .form-card-body {
+            padding: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn-submit,
+        .btn-cancel {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="page-header-form">
+    <div class="breadcrumb-custom">
+        <a href="{{ route('admin.dashboard') }}">
+            <i class="fas fa-home"></i> Accueil
+        </a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="{{ route('admin.services.index') }}">Services</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Créer</span>
+    </div>
+    
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="header-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <div>
+                <h1>Créer un Service</h1>
+                <p>Ajoutez un nouveau service à votre catalogue</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-card">
+    <div class="form-card-header">
+        <h3>
+            <i class="fas fa-plus-circle"></i>
+            Informations du service
+        </h3>
+        <p>Remplissez les informations ci-dessous pour créer un nouveau service</p>
+    </div>
+    
+    <div class="form-card-body">
+        <form action="{{ route('admin.services.store') }}" method="POST" id="createForm">
+            @csrf
+            
+            <div class="form-section">
+                <h4 class="form-section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Informations générales
+                </h4>
+
+                <div class="form-group-modern">
+                    <label for="nom" class="form-label-modern">
+                        Nom du service
+                        <span class="required-star">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        class="form-control form-control-modern @error('nom') is-invalid @enderror" 
+                        id="nom" 
+                        name="nom" 
+                        value="{{ old('nom') }}" 
+                        placeholder="Ex: Réparation, Installation, Maintenance..."
+                        maxlength="100"
+                        required
+                    >
+                    @error('nom')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    <div class="form-hint">
+                        <i class="fas fa-lightbulb"></i>
+                        Choisissez un nom clair et descriptif pour votre service
+                    </div>
+                    <div class="char-counter">
+                        <span id="nomCounter">0</span> / 100 caractères
+                    </div>
+                </div>
+
+                <div class="form-group-modern">
+                    <label for="type_service_id" class="form-label-modern">
+                        Type de service
+                        <span class="required-star">*</span>
+                    </label>
+                    <select 
+                        class="form-control form-control-modern @error('type_service_id') is-invalid @enderror" 
+                        id="type_service_id" 
+                        name="type_service_id" 
+                        required
+                    >
+                        <option value="">Sélectionner un type</option>
+                        @foreach($typeServices as $typeService)
+                            <option value="{{ $typeService->id }}" {{ old('type_service_id') == $typeService->id ? 'selected' : '' }}>
+                                {{ $typeService->nom }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('type_service_id')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    <div class="form-hint">
+                        <i class="fas fa-lightbulb"></i>
+                        Sélectionnez le type de service approprié
+                    </div>
+                </div>
+
+                <div class="form-group-modern">
+                    <label for="prix" class="form-label-modern">
+                        Prix (FCFA)
+                        <span class="required-star">*</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        step="0.01" 
+                        class="form-control form-control-modern @error('prix') is-invalid @enderror" 
+                        id="prix" 
+                        name="prix" 
+                        value="{{ old('prix') }}" 
+                        placeholder="0.00"
+                        min="0"
+                        required
+                    >
+                    @error('prix')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    <div class="form-hint">
+                        <i class="fas fa-lightbulb"></i>
+                        Entrez le prix en Francs CFA
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h4 class="form-section-title">
+                    <i class="fas fa-align-left"></i>
+                    Description
+                </h4>
+
+                <div class="form-group-modern">
+                    <label for="description" class="form-label-modern">
+                        Description du service
+                    </label>
+                    <textarea 
+                        class="form-control form-control-modern @error('description') is-invalid @enderror" 
+                        id="description" 
+                        name="description" 
+                        rows="4"
+                        placeholder="Décrivez votre service en détail..."
+                        maxlength="500"
+                    >{{ old('description') }}</textarea>
+                    @error('description')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    <div class="form-hint">
+                        <i class="fas fa-lightbulb"></i>
+                        Une bonne description aide les clients à comprendre le service
+                    </div>
+                    <div class="char-counter">
+                        <span id="descCounter">0</span> / 500 caractères
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h4 class="form-section-title">
+                    <i class="fas fa-toggle-on"></i>
+                    Statut et visibilité
+                </h4>
+
+                <div class="status-option">
+                    <div class="status-info">
+                        <div class="status-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="status-text">
+                            <h4>Activer ce service</h4>
+                            <p>Le service sera immédiatement visible et disponible</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input 
+                            type="checkbox" 
+                            id="statut" 
+                            name="statut" 
+                            value="1" 
+                            {{ old('statut', true) ? 'checked' : '' }}
+                        >
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="tips-card">
+                <div class="tips-header">
+                    <div class="tips-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4>Conseils pour créer un service</h4>
+                </div>
+                <div class="tips-content">
+                    <ul>
+                        <li>Utilisez des noms simples et compréhensibles par tous</li>
+                        <li>La description doit être concise mais informative</li>
+                        <li>Activez le service seulement si vous êtes prêt à le fournir</li>
+                        <li>Fixez un prix juste et compétitif</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check"></i>
+                    Créer le service
+                </button>
+                <a href="{{ route('admin.services.index') }}" class="btn-cancel">
+                    <i class="fas fa-times"></i>
+                    Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Character counter for nom
+    const nomInput = document.getElementById('nom');
+    const nomCounter = document.getElementById('nomCounter');
+    
+    nomInput?.addEventListener('input', function() {
+        nomCounter.textContent = this.value.length;
+    });
+
+    // Character counter for description
+    const descInput = document.getElementById('description');
+    const descCounter = document.getElementById('descCounter');
+    
+    descInput?.addEventListener('input', function() {
+        descCounter.textContent = this.value.length;
+    });
+
+    // Initialize counters on page load
+    if (nomInput?.value) {
+        nomCounter.textContent = nomInput.value.length;
+    }
+    if (descInput?.value) {
+        descCounter.textContent = descInput.value.length;
+    }
+
+    // Form validation feedback
+    document.getElementById('createForm')?.addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('.btn-submit');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Création en cours...';
+        submitBtn.disabled = true;
+    });
+</script>
+@endsection
