@@ -128,7 +128,7 @@
 }
 
 .modern-card-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--bleu);
     border: none;
     border-radius: 12px 12px 0 0 !important;
     padding: 1.5rem;
@@ -176,8 +176,8 @@
 .form-control.modern-input:focus,
 .form-control.modern-select:focus,
 .form-control.modern-textarea:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(242, 69, 1, 0.12);
     background: #fff;
     outline: none;
 }
@@ -222,7 +222,7 @@
 }
 
 .btn.modern-btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--bleu);
     border: none;
     border-radius: 8px;
     padding: 0.75rem 1.5rem;
@@ -235,7 +235,7 @@
 
 .btn.modern-btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 4px 12px rgba(242, 69, 1, 0.35);
 }
 
 .btn.modern-btn-secondary {
@@ -259,7 +259,7 @@
 
 /* Tips Card */
 .tips-card {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: var(--orange);
     color: white;
 }
 

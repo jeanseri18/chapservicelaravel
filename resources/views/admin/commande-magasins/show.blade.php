@@ -3,12 +3,12 @@
 @section('content')
 <style>
     .page-header-detail {
-        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        background: var(--ink);
         border-radius: 16px;
         padding: 30px;
         margin-bottom: 30px;
         color: white;
-        box-shadow: 0 10px 30px rgba(47, 30, 111, 0.2);
+        box-shadow: var(--shadow);
     }
     .breadcrumb-custom {
         background: rgba(255, 255, 255, 0.1);
@@ -25,7 +25,7 @@
         text-decoration: none;
         transition: color 0.3s ease;
     }
-    .breadcrumb-custom a:hover { color: #F75508; }
+    .breadcrumb-custom a:hover { color: var(--orange); }
     .breadcrumb-custom i { font-size: 11px; }
     .page-header-detail h1 {
         font-size: 28px;
@@ -37,9 +37,9 @@
     }
     .page-header-detail p { opacity: 0.9; margin: 0; font-size: 14px; }
     .header-icon {
-        width: 50px; height: 50px; background: rgba(247, 85, 8, 0.2);
+        width: 50px; height: 50px; background: rgba(242, 69, 1, 0.2);
         border-radius: 12px; display: flex; align-items: center; justify-content: center;
-        font-size: 24px; color: #F75508;
+        font-size: 24px; color: var(--orange);
     }
     .btn-back {
         background: rgba(255, 255, 255, 0.15);
@@ -63,18 +63,18 @@
         display: flex; align-items: center; justify-content: center; font-size: 18px;
     }
     .info-card-icon.primary {
-        background: linear-gradient(135deg, rgba(47, 30, 111, 0.1) 0%, rgba(47, 30, 111, 0.05) 100%);
-        color: #2F1E6F;
+        background: rgba(20, 18, 26, 0.08);
+        color: var(--ink);
     }
     .info-card-icon.secondary {
-        background: linear-gradient(135deg, rgba(108, 117, 125, 0.1) 0%, rgba(108, 117, 125, 0.05) 100%);
+        background: rgba(108, 117, 125, 0.12);
         color: #6c757d;
     }
     .info-card-icon.accent {
-        background: linear-gradient(135deg, rgba(247, 85, 8, 0.1) 0%, rgba(247, 85, 8, 0.05) 100%);
-        color: #F75508;
+        background: var(--orange-soft);
+        color: var(--orange);
     }
-    .info-card-header h3 { margin: 0; font-size: 16px; font-weight: 600; color: #2F1E6F; }
+    .info-card-header h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
     .info-item { margin-bottom: 16px; }
     .info-item:last-child { margin-bottom: 0; }
     .info-label {
@@ -82,23 +82,23 @@
         color: #6c757d; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
     }
     .info-label i { font-size: 11px; }
-    .info-value { font-size: 15px; color: #2F1E6F; font-weight: 500; }
+    .info-value { font-size: 15px; color: var(--ink); font-weight: 500; }
     .info-value.large { font-size: 24px; font-weight: 700; }
     .status-badge-large {
         padding: 10px 20px; border-radius: 25px; font-size: 14px; font-weight: 600;
         display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
     .status-badge-large.en_attente {
-        background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%); color: #212529;
+        background: #e69500; color: #212529;
     }
     .status-badge-large.en_cours {
-        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); color: white;
+        background: #17a2b8; color: white;
     }
     .status-badge-large.livrée {
-        background: linear-gradient(135deg, #28a745 0%, #20873a 100%); color: white;
+        background: var(--success); color: white;
     }
     .status-badge-large.annulée {
-        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); color: white;
+        background: #c82333; color: white;
     }
     .status-badge-large::before {
         content: ''; width: 8px; height: 8px; border-radius: 50%;
@@ -114,7 +114,7 @@
         <div class="breadcrumb-custom">
             <a href="{{ route('admin.dashboard') }}"><i class="fas fa-home"></i> Accueil</a>
             <i class="fas fa-angle-right"></i>
-            <a href="{{ route('admin.commande-magasins.index') }}">Commandes magasins</a>
+            <a href="{{ route('admin.commandes-magasin.index') }}">Commandes magasins</a>
             <i class="fas fa-angle-right"></i>
             <span>Détails</span>
         </div>
@@ -126,7 +126,7 @@
                     <p>Client: {{ $commandeMagasin->user->name }} • {{ $commandeMagasin->created_at->format('d/m/Y H:i') }}</p>
                 </div>
             </div>
-            <a href="{{ route('admin.commande-magasins.index') }}" class="btn-back">
+            <a href="{{ route('admin.commandes-magasin.index') }}" class="btn-back">
                 <i class="fas fa-arrow-left"></i>
                 Retour
             </a>
@@ -165,31 +165,24 @@
                 </div>
                 <div class="info-item">
                     <div class="info-label">
-                        <i class="fas fa-box"></i>
-                        Produit
+                        <i class="fas fa-store"></i>
+                        Magasin(s)
                     </div>
-                    <div class="info-value">{{ $commandeMagasin->magasinProduit->nom }}</div>
+                    <div class="info-value">{{ $commandeMagasin->resumeMagasins() }}</div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">
-                        <i class="fas fa-calculator"></i>
-                        Quantité
+                        <i class="fas fa-cubes"></i>
+                        Quantité totale d’articles
                     </div>
-                    <div class="info-value">{{ $commandeMagasin->quantite }}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">
-                        <i class="fas fa-tag"></i>
-                        Prix unitaire
-                    </div>
-                    <div class="info-value">{{ number_format($commandeMagasin->magasinProduit->prix, 2) }} FCFA</div>
+                    <div class="info-value">{{ $commandeMagasin->total_produits }}</div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">
                         <i class="fas fa-dollar-sign"></i>
-                        Prix total
+                        Montant total
                     </div>
-                    <div class="info-value large">{{ number_format($commandeMagasin->prix_total, 2) }} FCFA</div>
+                    <div class="info-value large">{{ chap_money($commandeMagasin->prix_total) }}</div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">
@@ -238,89 +231,35 @@
                     </div>
                     <div class="info-value">{{ $commandeMagasin->created_at->diffForHumans() }}</div>
                 </div>
-                        <tr>
-                            <td><strong>Client:</strong></td>
-                            <td>{{ $commandeMagasin->user->name }}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Email:</strong></td>
-                            <td>{{ $commandeMagasin->user->email }}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Téléphone:</strong></td>
-                            <td>{{ $commandeMagasin->user->telephone }}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Produit:</strong></td>
-                            <td>{{ $commandeMagasin->magasinProduit->nom }}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Quantité:</strong></td>
-                            <td>{{ $commandeMagasin->quantite }}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Prix unitaire:</strong></td>
-                            <td>{{ number_format($commandeMagasin->magasinProduit->prix, 2) }} FCFA</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Prix total:</strong></td>
-                            <td><strong>{{ number_format($commandeMagasin->prix_total, 2) }} FCFA</strong></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Adresse de livraison:</strong></td>
-                            <td>{{ $commandeMagasin->adresse_livraison }}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Statut actuel:</strong></td>
-                            <td>
-                                @switch($commandeMagasin->statut)
-                                    @case('en_attente')
-                                        <span class="badge bg-warning">En attente</span>
-                                        @break
-                                    @case('en_cours')
-                                        <span class="badge bg-info">En cours</span>
-                                        @break
-                                    @case('livrée')
-                                        <span class="badge bg-success">Livrée</span>
-                                        @break
-                                    @case('annulée')
-                                        <span class="badge bg-danger">Annulée</span>
-                                        @break
-                                    @default
-                                        <span class="badge bg-secondary">{{ $commandeMagasin->statut }}</span>
-                                @endswitch
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><strong>Date de commande:</strong></td>
-                            <td>{{ $commandeMagasin->created_at->format('d/m/Y H:i') }}</td>
-                        </tr>
-                    </table>
-                </div>
             </div>
 
             @if($commandeMagasin->commandeLignes->count() > 0)
-                <div class="card mt-4">
-                    <div class="card-header">
-                        <h5>Détails supplémentaires</h5>
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-card-icon accent">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <h3>Lignes de commande</h3>
                     </div>
-                    <div class="card-body">
-                        <table class="table table-striped">
+                    <div class="table-responsive">
+                        <table class="table table-striped mb-0">
                             <thead>
                                 <tr>
+                                    <th>Magasin</th>
                                     <th>Produit</th>
-                                    <th>Quantité</th>
-                                    <th>Prix</th>
-                                    <th>Total</th>
+                                    <th>Qté</th>
+                                    <th>Prix unitaire</th>
+                                    <th>Sous-total</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach($commandeMagasin->commandeLignes as $ligne)
                                     <tr>
-                                        <td>{{ $ligne->magasinProduit->nom }}</td>
+                                        <td>{{ $ligne->produit?->magasin?->nom ?? '—' }}</td>
+                                        <td>{{ $ligne->produit?->nom ?? '—' }}</td>
                                         <td>{{ $ligne->quantite }}</td>
-                                        <td>{{ number_format($ligne->prix, 2) }} FCFA</td>
-                                        <td>{{ number_format($ligne->total, 2) }} FCFA</td>
+                                        <td>{{ chap_money($ligne->prix_unitaire) }}</td>
+                                        <td>{{ chap_money($ligne->quantite * $ligne->prix_unitaire) }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -336,7 +275,7 @@
                     <h5>Changer le statut</h5>
                 </div>
                 <div class="card-body">
-                    <form action="{{ route('admin.commande-magasins.updateStatus', $commandeMagasin) }}" method="POST">
+                    <form action="{{ route('admin.commandes-magasin.updateStatus', $commandeMagasin) }}" method="POST">
                         @csrf
                         @method('PUT')
                         

@@ -13,8 +13,8 @@ class TypeMagasin extends Model
         'statut',
     ];
 
-    public function magasinProduits(): HasMany
+    public function magasins(): HasMany
     {
-        return $this->hasMany(MagasinProduit::class);
+        return $this->hasMany(Magasin::class);
     }
 }

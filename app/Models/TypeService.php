@@ -10,6 +10,7 @@ class TypeService extends Model
     protected $fillable = [
         'nom',
         'icon',
+        'detail',
         'statut',
     ];
 

@@ -9,13 +9,21 @@ class CommandeMagasinController extends Controller
 {
     public function index()
     {
-        $commandes = CommandesMagasin::with(['user', 'magasinProduit'])->latest()->get();
-        return view('admin.commande-magasins.index', compact('commandes'));
+        $perPage = config('chap.pagination.per_page', 15);
+        $commandes = CommandesMagasin::with(['user', 'commandeLignes.produit.magasin'])->latest()->paginate($perPage);
+        $stats = [
+            'total' => CommandesMagasin::count(),
+            'en_attente' => CommandesMagasin::where('statut', 'en_attente')->count(),
+            'en_cours' => CommandesMagasin::where('statut', 'en_cours')->count(),
+            'livree' => CommandesMagasin::where('statut', 'livrée')->count(),
+        ];
+
+        return view('admin.commande-magasins.index', compact('commandes', 'stats'));
     }
 
     public function show(CommandesMagasin $commandeMagasin)
     {
-        $commandeMagasin->load(['user', 'magasinProduit', 'commandeLignes']);
+        $commandeMagasin->load(['user', 'commandeLignes.produit.magasin']);
         return view('admin.commande-magasins.show', compact('commandeMagasin'));
     }
 
@@ -27,7 +35,7 @@ class CommandeMagasinController extends Controller
 
         $commandeMagasin->update(['statut' => $request->statut]);
 
-        return redirect()->route('admin.commande-magasins.show', $commandeMagasin)
+        return redirect()->route('admin.commandes-magasin.show', $commandeMagasin)
             ->with('success', 'Statut de la commande mis à jour avec succès.');
     }
 }

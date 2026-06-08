@@ -3,12 +3,12 @@
 @section('content')
 <style>
     .page-header {
-        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        background: var(--ink);
         border-radius: 16px;
         padding: 30px;
         margin-bottom: 30px;
         color: white;
-        box-shadow: 0 10px 30px rgba(47, 30, 111, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
 
     .page-header h1 {
@@ -29,17 +29,17 @@
     .header-icon {
         width: 50px;
         height: 50px;
-        background: rgba(247, 85, 8, 0.2);
+        background: rgba(242, 69, 1, 0.2);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 24px;
-        color: #F75508;
+        color: var(--orange);
     }
 
     .btn-add-new {
-        background: linear-gradient(135deg, #F75508 0%, #e04400 100%);
+        background: var(--orange);
         color: white;
         border: none;
         padding: 12px 24px;
@@ -49,14 +49,14 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 15px rgba(247, 85, 8, 0.3);
+        box-shadow: 0 4px 15px rgba(242, 69, 1, 0.3);
         transition: all 0.3s ease;
         text-decoration: none;
     }
 
     .btn-add-new:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(247, 85, 8, 0.4);
+        box-shadow: 0 6px 20px rgba(242, 69, 1, 0.4);
         color: white;
     }
 
@@ -93,8 +93,8 @@
     }
 
     .stat-card-icon.primary {
-        background: rgba(47, 30, 111, 0.1);
-        color: #2F1E6F;
+        background: rgba(32, 36, 44, 0.08);
+        color: var(--ink);
     }
 
     .stat-card-icon.success {
@@ -110,7 +110,7 @@
     .stat-value {
         font-size: 28px;
         font-weight: 700;
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 4px;
     }
 
@@ -144,7 +144,7 @@
     }
 
     .alert-custom.success {
-        background: linear-gradient(135deg, #28a745 0%, #20873a 100%);
+        background: var(--success);
         color: white;
     }
 
@@ -165,7 +165,7 @@
     }
 
     .card-header-modern {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: var(--cream);
         padding: 20px 24px;
         border-bottom: 2px solid #e9ecef;
         display: flex;
@@ -177,7 +177,7 @@
         margin: 0;
         font-size: 18px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         display: flex;
         align-items: center;
         gap: 10px;
@@ -199,8 +199,8 @@
 
     .search-box input:focus {
         outline: none;
-        border-color: #F75508;
-        box-shadow: 0 0 0 3px rgba(247, 85, 8, 0.1);
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(242, 69, 1, 0.1);
     }
 
     .search-box i {
@@ -226,7 +226,7 @@
         font-size: 13px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: #2F1E6F;
+        color: var(--ink);
     }
 
     .table-modern tbody tr {
@@ -246,7 +246,7 @@
     }
 
     .id-badge {
-        background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+        background: var(--cream-dark);
         color: #495057;
         padding: 6px 12px;
         border-radius: 8px;
@@ -257,7 +257,7 @@
 
     .name-cell {
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
     }
 
     .status-badge {
@@ -271,12 +271,12 @@
     }
 
     .status-badge.active {
-        background: linear-gradient(135deg, #28a745 0%, #20873a 100%);
+        background: var(--success);
         color: white;
     }
 
     .status-badge.inactive {
-        background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+        background: #6c757d;
         color: white;
     }
 
@@ -434,28 +434,28 @@
             <div class="stat-card-icon primary">
                 <i class="fas fa-shopping-cart"></i>
             </div>
-            <div class="stat-value">{{ $commandes->count() }}</div>
+            <div class="stat-value">{{ $stats['total'] }}</div>
             <div class="stat-label">Total commandes</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-icon warning">
                 <i class="fas fa-clock"></i>
             </div>
-            <div class="stat-value">{{ $commandes->where('statut', 'en_attente')->count() }}</div>
+            <div class="stat-value">{{ $stats['en_attente'] }}</div>
             <div class="stat-label">En attente</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-icon info">
                 <i class="fas fa-spinner"></i>
             </div>
-            <div class="stat-value">{{ $commandes->where('statut', 'en_cours')->count() }}</div>
+            <div class="stat-value">{{ $stats['en_cours'] }}</div>
             <div class="stat-label">En cours</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-icon success">
                 <i class="fas fa-check-circle"></i>
             </div>
-            <div class="stat-value">{{ $commandes->where('statut', 'livrée')->count() }}</div>
+            <div class="stat-value">{{ $stats['livree'] }}</div>
             <div class="stat-label">Livrées</div>
         </div>
     </div>
@@ -472,7 +472,7 @@
             </div>
         </div>
         <div class="table-responsive">
-            @if($commandes->isEmpty())
+            @if($commandes->total() === 0)
                 <div class="empty-state">
                     <div class="empty-state-icon">
                         <i class="fas fa-shopping-cart"></i>
@@ -486,9 +486,10 @@
                         <tr>
                             <th style="text-align: left;">ID</th>
                             <th style="text-align: left;">Client</th>
-                            <th style="text-align: left;">Produit</th>
-                            <th style="text-align: left;">Quantité</th>
-                            <th style="text-align: left;">Prix Total</th>
+                            <th style="text-align: left;">Magasin(s)</th>
+                            <th style="text-align: left;">Articles</th>
+                            <th style="text-align: left;">Qté totale</th>
+                            <th style="text-align: left;">Montant</th>
                             <th style="text-align: left;">Statut</th>
                             <th style="text-align: left;">Date</th>
                             <th style="text-align: left;">Actions</th>
@@ -508,19 +509,25 @@
                             </td>
                             <td>
                                 <span class="product-badge">
+                                    <i class="fas fa-store"></i>
+                                    {{ $commande->resumeMagasins() }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="product-badge">
                                     <i class="fas fa-box"></i>
-                                    {{ $commande->magasinProduit->nom ?? 'N/A' }}
+                                    {{ $commande->resumeProduitsCourt() }}
                                 </span>
                             </td>
                             <td>
                                 <span class="quantity-badge">
                                     <i class="fas fa-cubes"></i>
-                                    {{ $commande->quantite }}
+                                    {{ $commande->total_produits }}
                                 </span>
                             </td>
                             <td>
                                 <span class="price-badge">
-                                    {{ number_format($commande->prix_total, 2) }} FCFA
+                                    {{ chap_money($commande->prix_total) }}
                                 </span>
                             </td>
                             <td>
@@ -564,7 +571,7 @@
                             </td>
                             <td>
                                 <div class="action-buttons">
-                                    <a href="{{ route('admin.commande-magasins.show', $commande) }}" 
+                                    <a href="{{ route('admin.commandes-magasin.show', $commande) }}" 
                                        class="btn-action view" 
                                        title="Voir">
                                         <i class="fas fa-eye"></i>
@@ -578,6 +585,12 @@
             @endif
         </div>
     </div>
+
+    @if($commandes->total() > 0)
+        <div class="d-flex justify-content-center mt-4 px-2">
+            {{ $commandes->withQueryString()->links() }}
+        </div>
+    @endif
 </div>
 
 <script>

@@ -29,9 +29,30 @@
             <h4 class="card-title">Informations du service</h4>
         </div>
         <div class="card-body">
-            <form action="{{ route('admin.services.update', $service) }}" method="POST" id="serviceForm">
+            <form action="{{ route('admin.services.update', $service) }}" method="POST" id="serviceForm" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
+
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <label class="form-label modern-label">Image actuelle</label>
+                        @if($service->image)
+                            <div class="mb-2"><img src="{{ $service->image }}" alt="" style="max-height:120px;border-radius:10px;border:1px solid #e9ecef;"></div>
+                        @else
+                            <p class="text-muted small mb-2">Aucune image — l’app utilisera une illustration automatique.</p>
+                        @endif
+                        <label for="image_upload" class="form-label modern-label">Nouvelle image (fichier)</label>
+                        <input type="file" class="form-control modern-input @error('image_upload') is-invalid @enderror" id="image_upload" name="image_upload" accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+                        @error('image_upload')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <label for="image_url" class="form-label modern-label mt-2">Ou URL</label>
+                        <input type="url" class="form-control modern-input @error('image_url') is-invalid @enderror" id="image_url" name="image_url" value="{{ old('image_url', $service->image) }}" placeholder="https://…">
+                        @error('image_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="remove_image" id="remove_image" value="1" {{ old('remove_image') ? 'checked' : '' }}>
+                            <label class="form-check-label" for="remove_image">Supprimer l’image (revenir à l’illustration par défaut dans l’app)</label>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="row">
                     <div class="col-md-6">
@@ -76,7 +97,7 @@
                     <div class="col-md-6">
                         <div class="form-group modern-form-group">
                             <label for="description" class="form-label modern-label">Description</label>
-                            <textarea class="form-control modern-textarea @error('description') is-invalid @enderror" id="description" name="description" rows="4" maxlength="500">{{ old('description', $service->description) }}</textarea>
+                            <textarea class="form-control modern-textarea @error('description') is-invalid @enderror" id="description" name="description" rows="4" maxlength="500">{{ old('description', $service->detail) }}</textarea>
                             <div class="character-counter">
                                 <span id="descriptionCounter">0</span>/500 caractères
                             </div>
@@ -88,10 +109,10 @@
                         <div class="form-group modern-form-group">
                             <label class="form-label modern-label">Statut</label>
                             <div class="form-check form-switch modern-switch">
-                                <input class="form-check-input" type="checkbox" id="statut" name="statut" value="1" {{ old('statut', $service->statut) == 1 ? 'checked' : '' }}>
+                                <input class="form-check-input" type="checkbox" id="statut" name="statut" value="1" {{ old('statut', $service->statut) === 'actif' ? 'checked' : '' }}>
                                 <label class="form-check-label" for="statut">
-                                    <span id="statutLabel" class="badge {{ old('statut', $service->statut) == 1 ? 'bg-success' : 'bg-secondary' }}">
-                                        {{ old('statut', $service->statut) == 1 ? 'Actif' : 'Inactif' }}
+                                    <span id="statutLabel" class="badge {{ old('statut', $service->statut) === 'actif' ? 'bg-success' : 'bg-secondary' }}">
+                                        {{ old('statut', $service->statut) === 'actif' ? 'Actif' : 'Inactif' }}
                                     </span>
                                 </label>
                             </div>
@@ -135,7 +156,7 @@
 
 <style>
 .page-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--bleu);
     color: white;
     padding: 2rem;
     border-radius: 15px;
@@ -175,7 +196,7 @@
 }
 
 .modern-form-card .card-header {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: var(--cream);
     border-bottom: 1px solid #dee2e6;
     border-radius: 15px 15px 0 0 !important;
     padding: 1.5rem;
@@ -207,8 +228,8 @@
 }
 
 .modern-input:focus, .modern-select:focus, .modern-textarea:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 0.2rem rgba(242, 69, 1, 0.25);
     outline: none;
 }
 
@@ -258,7 +279,7 @@
 }
 
 .modern-btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--bleu);
     border: none;
     border-radius: 10px;
     padding: 0.75rem 1.5rem;
@@ -268,7 +289,7 @@
 
 .modern-btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 5px 15px rgba(242, 69, 1, 0.35);
 }
 
 .modern-tips-card {
@@ -278,7 +299,7 @@
 }
 
 .modern-tips-card .card-header {
-    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    background: #fff3cd;
     border-radius: 15px 15px 0 0 !important;
     border-bottom: 1px solid #ffeaa7;
 }

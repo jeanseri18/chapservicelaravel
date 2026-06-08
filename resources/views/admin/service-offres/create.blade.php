@@ -5,12 +5,12 @@
 @section('content')
 <style>
     .page-header-form {
-        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        background: var(--ink);
         border-radius: 16px;
         padding: 30px;
         margin-bottom: 30px;
         color: white;
-        box-shadow: 0 10px 30px rgba(47, 30, 111, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
 
     .breadcrumb-custom {
@@ -31,7 +31,7 @@
     }
 
     .breadcrumb-custom a:hover {
-        color: #F75508;
+        color: var(--orange);
     }
 
     .breadcrumb-custom i {
@@ -56,13 +56,13 @@
     .header-icon {
         width: 50px;
         height: 50px;
-        background: rgba(247, 85, 8, 0.2);
+        background: rgba(242, 69, 1, 0.2);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 24px;
-        color: #F75508;
+        color: var(--orange);
     }
 
     .btn-back {
@@ -96,7 +96,7 @@
     }
 
     .form-card-header {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: var(--cream);
         padding: 24px 30px;
         border-bottom: 2px solid #e9ecef;
     }
@@ -105,7 +105,7 @@
         margin: 0;
         font-size: 20px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         display: flex;
         align-items: center;
         gap: 10px;
@@ -136,7 +136,7 @@
     .form-section-title {
         font-size: 16px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 20px;
         display: flex;
         align-items: center;
@@ -144,7 +144,7 @@
     }
 
     .form-section-title i {
-        color: #F75508;
+        color: var(--orange);
     }
 
     .form-group-modern {
@@ -153,7 +153,7 @@
 
     .form-label-modern {
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 8px;
         font-size: 14px;
         display: flex;
@@ -190,8 +190,8 @@
 
     .form-control-modern:focus {
         outline: none;
-        border-color: #F75508;
-        box-shadow: 0 0 0 4px rgba(247, 85, 8, 0.1);
+        border-color: var(--orange);
+        box-shadow: 0 0 0 4px rgba(242, 69, 1, 0.1);
         background: white;
     }
 
@@ -205,7 +205,7 @@
     }
 
     .btn-modern-primary {
-        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        background: var(--ink);
         color: white;
         border: none;
         padding: 0.75rem 1.5rem;
@@ -218,17 +218,17 @@
         align-items: center;
         gap: 0.5rem;
         text-decoration: none;
-        box-shadow: 0 2px 4px rgba(47, 30, 111, 0.3);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
     }
 
     .btn-modern-primary:hover {
-        background: linear-gradient(135deg, #1a0f3d 0%, #2F1E6F 100%);
+        background: var(--bleu);
         transform: translateY(-1px);
-        box-shadow: 0 4px 8px rgba(47, 30, 111, 0.4);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
     }
 
     .btn-modern-secondary {
-        background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        background: #7f8c8d;
         color: white;
         border: none;
         padding: 0.75rem 1.5rem;
@@ -245,14 +245,14 @@
     }
 
     .btn-modern-secondary:hover {
-        background: linear-gradient(135deg, #7f8c8d, #6c7b7d);
+        background: #6c757d;
         color: white;
         transform: translateY(-1px);
         box-shadow: 0 4px 8px rgba(149, 165, 166, 0.4);
     }
 
     .tips-card {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: var(--cream);
         border: 1px solid #dee2e6;
         border-radius: 12px;
         padding: 1.5rem;
@@ -260,7 +260,7 @@
     }
 
     .tips-card h5 {
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 1rem;
         display: flex;
         align-items: center;
@@ -269,7 +269,7 @@
     }
 
     .tips-card h5 i {
-        color: #F75508;
+        color: var(--orange);
     }
 
     .tip-item {
@@ -297,7 +297,7 @@
     }
 
     .btn-modern-primary {
-        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        background: var(--ink);
         color: white;
         border: none;
         padding: 12px 24px;
@@ -308,12 +308,12 @@
         align-items: center;
         gap: 8px;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(47, 30, 111, 0.3);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .btn-modern-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(47, 30, 111, 0.4);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
         color: white;
     }
 
@@ -347,7 +347,7 @@
     }
 
     .tips-card {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: var(--cream);
         border: 1px solid #dee2e6;
         border-radius: 12px;
         padding: 20px;
@@ -355,7 +355,7 @@
     }
 
     .tips-card h5 {
-        color: #2F1E6F;
+        color: var(--ink);
         font-size: 16px;
         font-weight: 600;
         margin-bottom: 16px;
@@ -378,7 +378,7 @@
     }
 
     .tips-card .tip-item i {
-        color: #F75508;
+        color: var(--orange);
         font-size: 14px;
         margin-top: 2px;
     }
@@ -435,8 +435,25 @@
             <p>Les champs marqués d'une * sont obligatoires</p>
         </div>
         <div class="form-card-body">
-            <form action="{{ route('admin.service-offres.store') }}" method="POST">
+            <form action="{{ route('admin.service-offres.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
+
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-image"></i>
+                        Image (optionnel)
+                    </h4>
+                    <div class="form-group-modern">
+                        <label for="image_upload" class="form-label-modern">Fichier image</label>
+                        <input type="file" class="form-control-modern @error('image_upload') is-invalid @enderror" id="image_upload" name="image_upload" accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+                        @error('image_upload')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="form-group-modern">
+                        <label for="image_url" class="form-label-modern">Ou URL</label>
+                        <input type="url" class="form-control-modern @error('image_url') is-invalid @enderror" id="image_url" name="image_url" value="{{ old('image_url') }}" placeholder="https://…">
+                        @error('image_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                </div>
 
                 <div class="form-section">
                     <h4 class="form-section-title">

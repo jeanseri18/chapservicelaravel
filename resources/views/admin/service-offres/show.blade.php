@@ -3,7 +3,7 @@
 @section('content')
 <style>
         .page-header-modern {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bleu);
             color: white;
             padding: 2rem;
             border-radius: 15px;
@@ -51,7 +51,7 @@
         }
 
         .btn-modern-warning {
-            background: linear-gradient(135deg, #ff9a56 0%, #ff6b35 100%);
+            background: var(--orange);
             border: none;
             color: white;
             padding: 0.75rem 1.5rem;
@@ -68,7 +68,7 @@
         }
 
         .btn-modern-secondary {
-            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            background: #6c757d;
             border: none;
             color: white;
             padding: 0.75rem 1.5rem;
@@ -85,7 +85,7 @@
         }
 
         .btn-modern-danger {
-            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            background: var(--orange);
             border: none;
             color: white;
             padding: 0.75rem 1.5rem;
@@ -117,7 +117,7 @@
         }
 
         .info-card-header {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            background: var(--cream);
             padding: 1.5rem;
             border-bottom: 1px solid #dee2e6;
             display: flex;
@@ -137,15 +137,15 @@
         }
 
         .info-card-icon.primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bleu);
         }
 
         .info-card-icon.accent {
-            background: linear-gradient(135deg, #ff9a56 0%, #ff6b35 100%);
+            background: var(--orange);
         }
 
         .info-card-icon.secondary {
-            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            background: #6c757d;
         }
 
         .info-card-header h3 {
@@ -185,7 +185,7 @@
         }
 
         .id-badge-large {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bleu);
             color: white;
             padding: 0.5rem 1rem;
             border-radius: 8px;
@@ -193,7 +193,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 2px 8px rgba(242, 69, 1, 0.28);
         }
 
         .status-badge-large {
@@ -207,22 +207,22 @@
         }
 
         .status-badge-large.active {
-            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            background: var(--success);
             color: white;
         }
 
         .status-badge-large.inactive {
-            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            background: #c82333;
             color: white;
         }
 
         .status-badge-large.accent {
-            background: linear-gradient(135deg, #ff9a56 0%, #ff6b35 100%);
+            background: var(--orange);
             color: white;
         }
 
         .status-badge-large.secondary {
-            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            background: #6c757d;
             color: white;
         }
 
@@ -262,7 +262,7 @@
         .stat-mini-value {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #667eea;
+            color: var(--orange);
         }
 
         .stat-mini-label {
@@ -297,11 +297,11 @@
         }
 
         .timeline-icon.created {
-            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            background: var(--success);
         }
 
         .timeline-icon.updated {
-            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            background: #17a2b8;
         }
 
         .timeline-content h4 {
@@ -384,7 +384,7 @@
                         <i class="fas fa-dollar-sign"></i>
                         Prix de base
                     </div>
-                    <div class="info-value large">{{ number_format($serviceOffre->prix, 2) }} FCFA</div>
+                    <div class="info-value large">{{ chap_money($serviceOffre->prix) }}</div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">
@@ -414,7 +414,7 @@
                         @php
                             $prixFinal = $serviceOffre->prix - ($serviceOffre->prix * $serviceOffre->remise / 100);
                         @endphp
-                        {{ number_format($prixFinal, 2) }} FCFA
+                        {{ chap_money($prixFinal) }}
                     </div>
                 </div>
                 <div class="info-item">

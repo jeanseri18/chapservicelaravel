@@ -5,12 +5,12 @@
 @section('content')
 <style>
     .page-header-form {
-        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        background: var(--ink);
         border-radius: 16px;
         padding: 30px;
         margin-bottom: 30px;
         color: white;
-        box-shadow: 0 10px 30px rgba(47, 30, 111, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
 
     .breadcrumb-custom {
@@ -31,7 +31,7 @@
     }
 
     .breadcrumb-custom a:hover {
-        color: #F75508;
+        color: var(--orange);
     }
 
     .breadcrumb-custom i {
@@ -56,13 +56,13 @@
     .header-icon {
         width: 50px;
         height: 50px;
-        background: rgba(247, 85, 8, 0.2);
+        background: rgba(242, 69, 1, 0.2);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 24px;
-        color: #F75508;
+        color: var(--orange);
     }
 
     .btn-back {
@@ -96,7 +96,7 @@
     }
 
     .form-card-header {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: var(--cream);
         padding: 24px 30px;
         border-bottom: 2px solid #e9ecef;
     }
@@ -105,7 +105,7 @@
         margin: 0;
         font-size: 20px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         display: flex;
         align-items: center;
         gap: 10px;
@@ -136,7 +136,7 @@
     .form-section-title {
         font-size: 16px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 20px;
         display: flex;
         align-items: center;
@@ -144,7 +144,7 @@
     }
 
     .form-section-title i {
-        color: #F75508;
+        color: var(--orange);
     }
 
     .form-group-modern {
@@ -153,7 +153,7 @@
 
     .form-label-modern {
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 8px;
         font-size: 14px;
         display: flex;
@@ -190,8 +190,8 @@
 
     .form-control-modern:focus {
         outline: none;
-        border-color: #F75508;
-        box-shadow: 0 0 0 4px rgba(247, 85, 8, 0.1);
+        border-color: var(--orange);
+        box-shadow: 0 0 0 4px rgba(242, 69, 1, 0.1);
         background: white;
     }
 
@@ -268,7 +268,7 @@
     }
 
     .toggle-switch input:checked + .toggle-slider {
-        background: linear-gradient(135deg, #28a745 0%, #20873a 100%);
+        background: var(--success);
     }
 
     .toggle-switch input:checked + .toggle-slider:before {
@@ -288,7 +288,7 @@
 
     .status-option:hover {
         background: white;
-        border-color: #F75508;
+        border-color: var(--orange);
     }
 
     .status-info {
@@ -305,15 +305,15 @@
         align-items: center;
         justify-content: center;
         font-size: 18px;
-        background: rgba(247, 85, 8, 0.1);
-        color: #F75508;
+        background: rgba(242, 69, 1, 0.1);
+        color: var(--orange);
     }
 
     .status-text h4 {
         margin: 0;
         font-size: 15px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
     }
 
     .status-text p {
@@ -332,7 +332,7 @@
     }
 
     .btn-submit {
-        background: linear-gradient(135deg, #F75508 0%, #e04400 100%);
+        background: var(--orange);
         color: white;
         border: none;
         padding: 14px 32px;
@@ -342,14 +342,14 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        box-shadow: 0 4px 15px rgba(247, 85, 8, 0.3);
+        box-shadow: 0 4px 15px rgba(242, 69, 1, 0.3);
         transition: all 0.3s ease;
         cursor: pointer;
     }
 
     .btn-submit:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(247, 85, 8, 0.4);
+        box-shadow: 0 6px 20px rgba(242, 69, 1, 0.4);
     }
 
     .btn-submit i {
@@ -379,7 +379,7 @@
 
     /* Tips Card */
     .tips-card {
-        background: linear-gradient(135deg, #fff9e6 0%, #fff3d4 100%);
+        background: #fff9e6;
         border: 2px solid #ffc107;
         border-radius: 12px;
         padding: 20px;
@@ -482,7 +482,7 @@
     </div>
     
     <div class="form-card-body">
-        <form action="{{ route('admin.magasin-produits.update', $magasinProduit) }}" method="POST" id="editForm">
+        <form action="{{ route('admin.magasin-produits.update', $magasinProduit) }}" method="POST" id="editForm" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             
@@ -492,127 +492,158 @@
                     Informations générales
                 </h4>
 
-                <div class="form-group-modern">
-                    <label for="nom" class="form-label-modern">
-                        Nom du produit
-                        <span class="required-star">*</span>
-                    </label>
-                    <input 
-                        type="text" 
-                        class="form-control form-control-modern @error('nom') is-invalid @enderror" 
-                        id="nom" 
-                        name="nom" 
-                        value="{{ old('nom', $magasinProduit->nom) }}" 
-                        placeholder="Ex: Téléphone portable, Ordinateur..."
-                        maxlength="100"
-                        required
-                    >
-                    @error('nom')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                    <div class="form-hint">
-                        <i class="fas fa-lightbulb"></i>
-                        Choisissez un nom clair et descriptif pour votre produit
+                <div class="chap-form-grid mb-4">
+                    <div class="form-group-modern">
+                        <label for="nom" class="form-label-modern">
+                            Nom du produit
+                            <span class="required-star">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control form-control-modern @error('nom') is-invalid @enderror" 
+                            id="nom" 
+                            name="nom" 
+                            value="{{ old('nom', $magasinProduit->nom) }}" 
+                            placeholder="Ex: Téléphone portable, Ordinateur..."
+                            maxlength="100"
+                            required
+                        >
+                        @error('nom')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <div class="form-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Choisissez un nom clair et descriptif pour votre produit
+                        </div>
+                        <div class="char-counter">
+                            <span id="nomCounter">0</span> / 100 caractères
+                        </div>
                     </div>
-                    <div class="char-counter">
-                        <span id="nomCounter">0</span> / 100 caractères
-                    </div>
-                </div>
 
-                <div class="form-group-modern">
-                    <label for="type_magasin_id" class="form-label-modern">
-                        Type de magasin
-                        <span class="required-star">*</span>
-                    </label>
-                    <select 
-                        class="form-control form-control-modern @error('type_magasin_id') is-invalid @enderror" 
-                        id="type_magasin_id" 
-                        name="type_magasin_id" 
-                        required
-                    >
-                        <option value="">Sélectionner un type</option>
-                        @foreach($typeMagasins as $typeMagasin)
-                            <option value="{{ $typeMagasin->id }}" {{ old('type_magasin_id', $magasinProduit->type_magasin_id) == $typeMagasin->id ? 'selected' : '' }}>
-                                {{ $typeMagasin->nom }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('type_magasin_id')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                    <div class="form-hint">
-                        <i class="fas fa-lightbulb"></i>
-                        Sélectionnez le type de magasin approprié pour ce produit
+                    <div class="form-group-modern">
+                        <label for="magasin_id" class="form-label-modern">
+                            Magasin
+                            <span class="required-star">*</span>
+                        </label>
+                        <select 
+                            class="form-control form-control-modern @error('magasin_id') is-invalid @enderror" 
+                            id="magasin_id" 
+                            name="magasin_id" 
+                            required
+                        >
+                            <option value="">Sélectionner un magasin</option>
+                            @foreach($magasins as $magasin)
+                                <option value="{{ $magasin->id }}" {{ old('magasin_id', $magasinProduit->magasin_id) == $magasin->id ? 'selected' : '' }}>
+                                    {{ $magasin->nom }} ({{ $magasin->typeMagasin->nom }})
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('magasin_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <div class="form-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Produit rattaché à un magasin précis.
+                        </div>
                     </div>
-                </div>
 
-                <div class="form-group-modern">
-                    <label for="prix" class="form-label-modern">
-                        Prix (FCFA)
-                        <span class="required-star">*</span>
-                    </label>
-                    <input 
-                        type="number" 
-                        step="0.01" 
-                        class="form-control form-control-modern @error('prix') is-invalid @enderror" 
-                        id="prix" 
-                        name="prix" 
-                        value="{{ old('prix', $magasinProduit->prix) }}" 
-                        placeholder="0.00"
-                        min="0"
-                        required
-                    >
-                    @error('prix')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                    <div class="form-hint">
-                        <i class="fas fa-lightbulb"></i>
-                        Entrez le prix en Francs CFA
+                    <div class="form-group-modern">
+                        <label for="prix" class="form-label-modern">
+                            Prix (FCFA)
+                            <span class="required-star">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            step="0.01" 
+                            class="form-control form-control-modern @error('prix') is-invalid @enderror" 
+                            id="prix" 
+                            name="prix" 
+                            value="{{ old('prix', $magasinProduit->prix) }}" 
+                            placeholder="0.00"
+                            min="0"
+                            required
+                        >
+                        @error('prix')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <div class="form-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Entrez le prix en Francs CFA
+                        </div>
                     </div>
-                </div>
 
-                <div class="form-group-modern">
-                    <label for="quantite" class="form-label-modern">
-                        Quantité
-                        <span class="required-star">*</span>
-                    </label>
-                    <input 
-                        type="number" 
-                        min="0" 
-                        class="form-control form-control-modern @error('quantite') is-invalid @enderror" 
-                        id="quantite" 
-                        name="quantite" 
-                        value="{{ old('quantite', $magasinProduit->quantite) }}" 
-                        placeholder="0"
-                        required
-                    >
-                    @error('quantite')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                    <div class="form-hint">
-                        <i class="fas fa-lightbulb"></i>
-                        Quantité disponible en stock
+                    <div class="form-group-modern">
+                        <label for="quantite" class="form-label-modern">
+                            Quantité
+                            <span class="required-star">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            min="0" 
+                            class="form-control form-control-modern @error('quantite') is-invalid @enderror" 
+                            id="quantite" 
+                            name="quantite" 
+                            value="{{ old('quantite', $magasinProduit->quantite) }}" 
+                            placeholder="0"
+                            required
+                        >
+                        @error('quantite')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <div class="form-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Quantité disponible en stock
+                        </div>
                     </div>
-                </div>
 
-                <div class="form-group-modern">
-                    <label for="image" class="form-label-modern">
-                        URL de l'image
-                    </label>
-                    <input 
-                        type="url" 
-                        class="form-control form-control-modern @error('image') is-invalid @enderror" 
-                        id="image" 
-                        name="image" 
-                        value="{{ old('image', $magasinProduit->image) }}"
-                        placeholder="https://example.com/image.jpg"
-                    >
-                    @error('image')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                    <div class="form-hint">
-                        <i class="fas fa-lightbulb"></i>
-                        URL de l'image du produit (optionnel)
+                    @if($magasinProduit->image)
+                    <div class="form-group-modern chap-field-full">
+                        <label class="form-label-modern">Image actuelle</label>
+                        <div style="margin-bottom: 8px;">
+                            <img src="{{ $magasinProduit->image }}" alt="" style="max-height: 120px; max-width: 100%; border-radius: 8px; border: 1px solid #e3e3e3;">
+                        </div>
+                    </div>
+                    @endif
+
+                    <div class="form-group-modern">
+                        <label for="image_upload" class="form-label-modern">
+                            Remplacer par un fichier
+                        </label>
+                        <input 
+                            type="file" 
+                            class="form-control form-control-modern @error('image_upload') is-invalid @enderror" 
+                            id="image_upload" 
+                            name="image_upload" 
+                            accept="image/jpeg,image/png,image/gif,image/webp"
+                        >
+                        @error('image_upload')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <div class="form-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            JPG, PNG, GIF ou WebP — max. 5&nbsp;Mo. Laissez vide pour conserver l’image actuelle.
+                        </div>
+                    </div>
+
+                    <div class="form-group-modern">
+                        <label for="image" class="form-label-modern">
+                            Ou URL de l'image (optionnel)
+                        </label>
+                        <input 
+                            type="url" 
+                            class="form-control form-control-modern @error('image') is-invalid @enderror" 
+                            id="image" 
+                            name="image" 
+                            value="{{ old('image', $magasinProduit->image) }}"
+                            placeholder="https://example.com/image.jpg"
+                        >
+                        @error('image')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <div class="form-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Priorité au fichier ci-dessus si les deux sont renseignés.
+                        </div>
                     </div>
                 </div>
             </div>
@@ -634,7 +665,7 @@
                         rows="4"
                         placeholder="Décrivez votre produit en détail..."
                         maxlength="500"
-                    >{{ old('description', $magasinProduit->description) }}</textarea>
+                    >{{ old('description', $magasinProduit->detail) }}</textarea>
                     @error('description')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -670,7 +701,7 @@
                             id="statut" 
                             name="statut" 
                             value="1" 
-                            {{ old('statut', $magasinProduit->statut) ? 'checked' : '' }}
+                            {{ old('statut', in_array($magasinProduit->statut, ['actif', 'active'], true)) ? 'checked' : '' }}
                         >
                         <span class="toggle-slider"></span>
                     </label>

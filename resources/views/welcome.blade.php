@@ -3,1042 +3,998 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ChapService - Application Mobile de Gestion</title>
-    <meta name="description" content="ChapService - L'application mobile qui révolutionne la gestion des commandes et prestations pour les professionnels.">
-    <meta name="keywords" content="application mobile, gestion des commandes, gestion des prestations, ChapService app">
-    
-    <!-- Favicon -->
+    <title>Service Chap — Application mobile</title>
+    <meta name="description" content="Service Chap — L'application mobile qui rapproche fournisseurs et consommateurs. Commandes, prestations, magasins.">
     <link rel="icon" type="image/png" href="/logo.png">
-    
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    
-    
     <style>
         :root {
-            --primary-color: #2F1E6F;
-            --primary-dark: #1a1054;
-            --secondary-color: #4a3a9f;
-            --accent-color: #F75508;
-            --accent-light: #ff8533;
-            --text-dark: #2d3748;
-            --text-light: #718096;
-            --bg-light: #f7fafc;
-            --white: #ffffff;
-            --shadow: 0 10px 30px rgba(0,0,0,0.1);
-            --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+            /* Bleu marque #2F1E6F — aligné admin + vitrine */
+            --bleu: #2F1E6F;
+            --bleu-light: #4335a3;
+            --brand-marine: #2F1E6F;
+            --hero-panel-bg: linear-gradient(145deg, #3a2b82 0%, #2F1E6F 55%, #231858 100%);
+            --orange: #F24501;
+            --orange-soft: rgba(242, 69, 1, 0.12);
+            --cream: #f2f0ea;
+            --cream-dark: #e6e2d8;
+            --ink: #14121a;
+            --muted: #5a5663;
+            --white: #fff;
+            --nav-h: 76px;
+            /* Marges latérales identiques (remplace le .container Bootstrap) */
+            --chap-pad-x: clamp(1.5rem, 6vw, 4rem);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'Inter', sans-serif;
+            margin: 0;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-optical-sizing: auto;
+            color: var(--ink);
+            background: var(--cream);
             line-height: 1.6;
-            color: var(--text-dark);
             overflow-x: hidden;
         }
 
-        /* Navigation */
-        .navbar {
-            background: rgba(255, 255, 255, 0.95) !important;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            padding: 1rem 0;
+        /* Conteneur page : largeur max + padding gauche/droit strictement égaux */
+        .chap-wrap {
+            width: 100%;
+            max-width: 1140px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: var(--chap-pad-x);
+            padding-right: var(--chap-pad-x);
+            box-sizing: border-box;
+        }
+        @media (min-width: 1400px) {
+            .chap-wrap { max-width: 1320px; }
         }
 
-        .navbar-brand {
-            font-weight: 800;
-            font-size: 1.8rem;
-            color: var(--primary-color) !important;
+        ::selection {
+            background: var(--orange-soft);
+            color: var(--ink);
+        }
+
+        h1, h2, h3, h4, h5, .font-display {
+            font-family: 'Outfit', system-ui, sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* ——— Nav ——— */
+        .nav-chap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1040;
+            height: var(--nav-h);
             display: flex;
+            align-items: center;
+            background: rgba(242, 240, 234, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(32, 37, 46, 0.08);
+        }
+        .nav-chap .chap-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-chap .navbar-brand img { height: 44px; width: auto; }
+        .nav-chap .nav-link {
+            color: var(--ink) !important;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 0.45rem 0.9rem !important;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .nav-chap .nav-link:hover {
+            background: rgba(242, 69, 1, 0.08);
+            color: var(--ink) !important;
+        }
+        .navbar-toggler {
+            border: 1px solid rgba(32, 37, 46, 0.15);
+            padding: 0.4rem 0.55rem;
+        }
+
+        /* ——— Hero ——— */
+        .hero {
+            padding-top: var(--nav-h);
+            min-height: min(92vh, 900px);
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        @media (min-width: 992px) {
+            .hero-grid { grid-template-columns: 1.05fr 0.95fr; min-height: calc(100vh - var(--nav-h)); max-height: 880px; }
+        }
+        .hero-copy {
+            padding-top: clamp(2.5rem, 6vw, 5rem);
+            padding-bottom: clamp(2.5rem, 6vw, 5rem);
+            padding-left: var(--chap-pad-x);
+            padding-right: var(--chap-pad-x);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-copy::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            right: -30%;
+            width: 70%;
+            height: 80%;
+            background: radial-gradient(ellipse, rgba(242, 69, 1, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-tag {
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 1.25rem;
         }
-
-        .navbar-brand i {
-            font-size: 2rem;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .hero-tag i { font-size: 0.65rem; opacity: 0.9; }
+        .hero h1 {
+            font-size: clamp(2rem, 4.8vw, 3.35rem);
+            font-weight: 800;
+            line-height: 1.08;
+            color: var(--ink);
+            margin-bottom: 1.25rem;
+            max-width: 16ch;
         }
-
-        .nav-link {
-            font-weight: 500;
-            color: var(--text-dark) !important;
-            margin: 0 0.5rem;
-            transition: all 0.3s ease;
+        .hero h1 em {
+            font-style: normal;
+            color: var(--orange);
             position: relative;
         }
-
-        .nav-link:hover {
-            color: var(--primary-color) !important;
-        }
-
-        .nav-link::after {
-            content: '';
+        .hero h1 em::after {
+            content: "";
             position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 50%;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            transition: all 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
             left: 0;
+            bottom: 0.08em;
+            width: 100%;
+            height: 0.28em;
+            background: var(--orange-soft);
+            z-index: -1;
+            border-radius: 2px;
         }
-
-        .btn-primary-custom {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border: none;
-            color: white;
-            padding: 0.75rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
+        .hero-lead {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 36rem;
+            margin-bottom: 1.75rem;
+        }
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            align-self: flex-start;
+            background: var(--orange);
+            color: #fff !important;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.95rem 1.65rem;
+            border-radius: 999px;
             text-decoration: none;
-            display: inline-block;
-            box-shadow: var(--shadow);
+            border: none;
+            box-shadow: 0 4px 24px rgba(242, 69, 1, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-
-        .btn-primary-custom:hover {
+        .btn-cta:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-            color: white;
+            color: #fff !important;
+            box-shadow: 0 8px 32px rgba(242, 69, 1, 0.45);
+        }
+        .btn-cta-outline {
+            background: transparent;
+            color: var(--orange) !important;
+            border: 2px solid rgba(242, 69, 1, 0.45);
+            box-shadow: none;
+            margin-left: 0.5rem;
+        }
+        .btn-cta-outline:hover {
+            border-color: var(--orange);
+            background: rgba(242, 69, 1, 0.06);
+            box-shadow: none;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 575px) {
+            .hero-actions { display: flex; flex-direction: column; gap: 0.75rem; align-items: stretch; }
+            .btn-cta-outline { margin-left: 0; }
         }
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            min-height: 100vh;
+        .hero-panel {
+            background: var(--hero-panel-bg);
+            position: relative;
             display: flex;
             align-items: center;
+            justify-content: center;
+            padding: clamp(2rem, 5vw, 4rem);
+            min-height: 320px;
+        }
+        .hero-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(242, 69, 1, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .hero-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .hero-mock {
             position: relative;
-            overflow: hidden;
+            z-index: 1;
+            max-width: min(100%, 360px);
+            border-radius: 28px;
+            padding: 12px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+            transform: rotate(-3deg);
+        }
+        .hero-mock img {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+            max-height: 504px;
+            object-fit: contain;
+        }
+        .hero-float-label {
+            position: absolute;
+            bottom: 12%;
+            left: 8%;
+            z-index: 2;
+            background: var(--orange);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        }
+        @media (max-width: 991px) {
+            .hero-mock { transform: rotate(0deg); max-width: 312px; }
+            .hero-float-label { left: 50%; transform: translateX(-50%); bottom: 8%; }
         }
 
-        .hero::before {
-            content: '';
+        /* ——— Section titles ——— */
+        .sec-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 0.6rem;
+        }
+        .sec-title {
+            font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+        .sec-sub {
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 36rem;
+        }
+
+        /* ——— Inscription ——— */
+        .block-signup {
+            padding: clamp(4rem, 10vw, 6.5rem) 0;
+            background: var(--white);
+            position: relative;
+        }
+        .block-signup::before {
+            content: "";
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="10" cy="60" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-            opacity: 0.3;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cream-dark), transparent);
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: white;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 2rem;
-            max-width: 600px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-outline-light {
-            border: 2px solid rgba(255, 255, 255, 0.5);
-            color: white;
-            padding: 0.75rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline-light:hover {
-            background: white;
-            color: var(--primary-color);
-            border-color: white;
-        }
-
-        .hero-image {
-            position: relative;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        /* Services Section */
-        .services {
-            padding: 100px 0;
-            background: var(--bg-light);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-title h2 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 1rem;
-        }
-
-        .section-title p {
-            font-size: 1.2rem;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .service-card {
-            background: white;
-            border-radius: 20px;
-            padding: 2.5rem;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            height: 100%;
-            border: 1px solid rgba(102, 126, 234, 0.1);
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .service-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2rem;
-            color: white;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-        }
-
-        .service-card h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 1rem;
-        }
-
-        .service-card p {
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-
-        .service-price {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 100px 0;
-            background: white;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 3rem;
-        }
-
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: white;
-            margin-right: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .feature-content h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .feature-content p {
-            color: var(--text-light);
-            margin: 0;
-        }
-
-        /* Gallery Section */
-        .gallery {
-            padding: 100px 0;
-            background: var(--bg-light);
-        }
-
-        .gallery-grid {
+        .timeline {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 1.25rem;
             margin-top: 3rem;
         }
-
-        .gallery-item {
+        @media (min-width: 768px) {
+            .timeline {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0;
+                position: relative;
+            }
+            .timeline::before {
+                content: "";
+                position: absolute;
+                top: 2.25rem;
+                left: 12%;
+                right: 12%;
+                height: 2px;
+                background: linear-gradient(90deg, var(--orange), rgba(242, 69, 1, 0.2), var(--orange));
+                z-index: 0;
+            }
+        }
+        .step-card {
             position: relative;
+            z-index: 1;
+            background: var(--cream);
             border-radius: 20px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            height: 250px;
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .gallery-item img {
-            width: 100%;
+            padding: 1.75rem 1.5rem;
             height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
+            border: 1px solid rgba(32, 37, 46, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
         }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
         }
-
-        .gallery-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay h4 {
-            color: white;
-            font-size: 1.3rem;
-            font-weight: 700;
-            text-align: center;
-        }
-
-        /* Testimonials Section */
-        .testimonials {
-            padding: 100px 0;
-            background: white;
-        }
-
-        .testimonial-card {
-            background: var(--bg-light);
-            border-radius: 20px;
-            padding: 2.5rem;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            height: 100%;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .testimonial-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            margin: 0 auto 1.5rem;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            color: white;
-            font-weight: 700;
-        }
-
-        .testimonial-text {
-            font-style: italic;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
-
-        .testimonial-name {
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .testimonial-role {
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 100px 0;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-        }
-        
-        /* Alert Styles */
-        .alert {
-            border-radius: 15px;
-            border: none;
-            box-shadow: var(--shadow);
-            margin-bottom: 2rem;
-        }
-        
-        .alert-success {
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
-        }
-        
-        .alert .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-
-        .contact .section-title h2,
-        .contact .section-title p {
-            color: white;
-        }
-
-        .contact-form {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 2.5rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .form-control {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
-            padding: 1rem;
-            color: white;
-            font-size: 1rem;
-        }
-
-        .form-control::placeholder {
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .form-control:focus {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.5);
-            box-shadow: none;
-            color: white;
-        }
-
-        .contact-info {
-            display: flex;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-
-        .contact-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .step-num {
+            width: 3.25rem;
+            height: 3.25rem;
+            border-radius: 14px;
+            background: var(--orange);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
             font-size: 1.2rem;
-            margin-right: 1rem;
-            flex-shrink: 0;
-        }
-
-        .contact-content h4 {
-            margin: 0 0 0.5rem 0;
-            font-weight: 600;
-        }
-
-        .contact-content p {
-            margin: 0;
-            opacity: 0.9;
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--text-dark);
-            color: white;
-            padding: 3rem 0 2rem;
-        }
-
-        .footer h5 {
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: white;
-        }
-
-        .footer a {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer a:hover {
-            color: white;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
+            margin-bottom: 1.1rem;
+            box-shadow: 0 8px 20px rgba(242, 69, 1, 0.35);
         }
+        .step-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.65rem;
+            color: var(--ink);
+        }
+        .step-card > p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+        .step-card ul { font-size: 0.86rem; color: var(--muted); margin: 0; }
+        .step-card ul li { margin-bottom: 0.45rem; padding-left: 0.15rem; }
+        .step-card ul i { color: var(--orange); width: 1.1rem; }
 
-        .social-links a:hover {
-            background: var(--primary-color);
+        .cta-strip {
+            margin-top: 3rem;
+            padding: clamp(2rem, 5vw, 3rem);
+            border-radius: 24px;
+            background: linear-gradient(135deg, #3a2b85 0%, #2F1E6F 100%);
+            color: rgba(255,255,255,0.92);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-strip::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 50%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(242, 69, 1, 0.35) 0%, transparent 55%);
+            pointer-events: none;
+        }
+        .cta-strip h4 {
+            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+            color: #fff;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        .cta-strip p {
+            opacity: 0.88;
+            max-width: 32rem;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+        .cta-strip .store-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .cta-strip .btn-store {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: clamp(0.78rem, 2.5vw, 0.95rem);
+            padding: 0.75rem 1.1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+        }
+        .cta-strip .btn-store--play {
+            background: #fff;
+            color: var(--ink) !important;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+        }
+        .cta-strip .btn-store--play:hover {
+            color: var(--ink) !important;
+            background: var(--cream);
+            transform: translateY(-2px);
+        }
+        .cta-strip .btn-store--apple {
+            background: rgba(255,255,255,0.12);
+            color: #fff !important;
+            border-color: rgba(255,255,255,0.35);
+        }
+        .cta-strip .btn-store--apple:hover {
+            background: rgba(255,255,255,0.22);
+            color: #fff !important;
             transform: translateY(-2px);
         }
 
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
+        /* ——— Fonctionnalités : grille équilibrée, espacements fixes ——— */
+        .block-features {
+            --feat-pad-y: 4rem;
+            padding-block: var(--feat-pad-y);
+            padding-inline: 0;
+            background: var(--cream);
+        }
+        @media (min-width: 768px) {
+            .block-features { --feat-pad-y: 5rem; }
+        }
+        @media (min-width: 1200px) {
+            .block-features { --feat-pad-y: 6rem; }
+        }
+        .block-features .feat-section-head {
+            margin: 0 0 2.5rem 0;
+            padding: 0;
+        }
+        @media (min-width: 992px) {
+            .block-features .feat-section-head { margin-bottom: 3rem; }
+        }
+        .block-features .sec-label {
+            font-size: 0.864rem;
+            margin: 0 0 0.5rem 0;
+        }
+        .block-features .sec-title {
+            font-size: clamp(2.1rem, 4.2vw, 2.82rem);
+            margin: 0 0 0.5rem 0;
+        }
+        .block-features .sec-sub {
+            font-size: 1.26rem;
+            max-width: 43rem;
+            line-height: 1.55;
+            margin: 0 auto;
+        }
+        .feat-block {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            align-items: start;
+            margin: 0 0 3rem 0;
+            padding: 0;
+            position: relative;
+        }
+        .feat-block:last-child { margin-bottom: 0; }
+        @media (min-width: 992px) {
+            /* Image ~40 %, texte ~60 % — le texte domine visuellement */
+            .feat-block {
+                grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+                column-gap: 2.5rem;
+                row-gap: 0;
+                margin-bottom: 4rem;
             }
-            
-            .hero p {
-                font-size: 1.1rem;
+            .feat-block.feat-reverse {
+                grid-template-columns: minmax(0, 0.6fr) minmax(0, 0.4fr);
             }
-            
-            .section-title h2 {
-                font-size: 2.2rem;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .btn-primary-custom,
-            .btn-outline-light {
-                width: 100%;
-                max-width: 300px;
-                text-align: center;
-            }
+            .feat-block.feat-reverse .feat-visual { order: 2; }
+            .feat-block.feat-reverse .feat-copy { order: 1; }
+        }
+        .feat-copy {
+            position: relative;
+            padding: 0;
+            min-width: 0;
+        }
+        .feat-index {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.75rem, 7vw, 4.25rem);
+            line-height: 0.9;
+            color: rgba(32, 37, 46, 0.09);
+            margin: 0 0 0.35rem 0;
+            padding: 0;
+        }
+        .feat-copy h3 {
+            font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+            color: var(--ink);
+            margin: 0 0 0.65rem 0;
+        }
+        .feat-copy p {
+            color: var(--muted);
+            margin: 0 0 1rem 0;
+            font-size: 1.05rem;
+            line-height: 1.62;
+        }
+        .feat-copy ul {
+            margin: 0;
+            padding: 0;
+        }
+        .feat-copy ul li {
+            margin: 0 0 0.45rem 0;
+            padding: 0;
+            font-size: 1.05rem;
+            line-height: 1.45;
+        }
+        .feat-copy ul li:last-child { margin-bottom: 0; }
+        .feat-copy ul i { color: var(--orange); width: 1.25rem; flex-shrink: 0; }
+        .feat-visual {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .feat-frame {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: min(406px, 100%);
+            border-radius: 26px;
+            padding: 16px;
+            margin: 0;
+            background: var(--white);
+            border: 1px solid rgba(32, 37, 46, 0.08);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06);
+        }
+        .feat-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            max-height: 374px;
+            object-fit: contain;
+            display: block;
         }
 
-        /* Zigzag Features Section */
-        .features .row {
-            margin-bottom: 4rem;
+        /* ——— Testimonials ——— */
+        .block-testimonials {
+            padding: clamp(4rem, 10vw, 6rem) 0;
+            background: linear-gradient(160deg, #35306a 0%, #2F1E6F 55%, #1a1240 100%);
+            color: #fff;
+            position: relative;
         }
-        
-        .features .row:last-child {
-            margin-bottom: 0;
-        }
-        
-        .feature-content h3 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-        }
-        
-        .feature-content p {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-        
-        .feature-content ul li {
-            font-size: 1rem;
-            color: var(--text-dark);
-            margin-bottom: 0.8rem;
-        }
-        
-        .features img {
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .features img:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-        }
-        
-        /* Responsive for zigzag layout */
-        @media (max-width: 991px) {
-            .features .row {
-                text-align: center;
-                margin-bottom: 3rem;
-            }
-            
-            .feature-content {
-                padding: 2rem 1rem !important;
-            }
-            
-            .features img {
-                margin-bottom: 2rem;
-                max-width: 80%;
-            }
-            
-            .features .order-lg-1 {
-                order: 2 !important;
-            }
-            
-            .features .order-lg-2 {
-                order: 1 !important;
-            }
-        }
+        .block-testimonials .sec-label { color: rgba(255,255,255,0.7); }
+        .block-testimonials .sec-title { color: #fff; }
+        .block-testimonials .sec-sub { color: rgba(255,255,255,0.75); }
 
-        /* Scroll animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
+        .quote-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            padding: 1.75rem;
+            height: 100%;
+            backdrop-filter: blur(8px);
+            transition: background 0.2s, border-color 0.2s;
         }
+        .quote-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(242, 69, 1, 0.45);
+        }
+        .quote-card .quote-ic {
+            color: var(--orange);
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.95;
+        }
+        .quote-card .text {
+            font-style: normal;
+            color: rgba(255,255,255,0.88);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 1.25rem;
+        }
+        .quote-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--orange);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+        }
+        .quote-card .name { font-weight: 700; color: #fff; }
+        .quote-card .role { font-size: 0.82rem; color: rgba(255,255,255,0.55); font-weight: 500; margin-top: 0.2rem; }
 
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
+        /* ——— Footer ——— */
+        .site-footer {
+            background: #0a0a10;
+            color: rgba(255,255,255,0.72);
+            padding: 3.5rem 0 1.5rem;
+            font-size: 0.9rem;
+        }
+        .site-footer .brand-line {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+        .site-footer h5 {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 1rem;
+        }
+        .site-footer a {
+            color: rgba(255,255,255,0.72);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .site-footer a:hover { color: var(--orange); }
+        .site-footer ul li { margin-bottom: 0.5rem; }
+        .social-foot a {
+            display: inline-flex;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.06);
+            color: #fff !important;
+            margin-right: 0.5rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .social-foot a:hover {
+            background: var(--orange);
+            transform: translateY(-2px);
+        }
+        .foot-bottom {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.4);
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#home">
-                  <img src="/logo.png" alt="ChapService" style="height: 60px; margin-right: 10px;">
-              </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <nav class="navbar navbar-expand-lg nav-chap">
+        <div class="chap-wrap">
+            <a class="navbar-brand py-0" href="#home">
+                <img src="/logo.png" alt="Service Chap">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="#home">Accueil</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#benefits">Avantages</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#app-features">Fonctionnalités</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#testimonials">Témoignages</a>
-                        </li>
-
-                      
-                    </ul>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 py-3 py-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#home">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#benefits">Avantages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#app-features">Fonctionnalités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Témoignages</a></li>
+                </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="row align-items-center min-vh-100">
-                <div class="col-lg-6 hero-content" data-aos="fade-right">
-                    <h1>Gérez vos commandes et prestations <br><span style="color: var(--accent-color);">en toute simplicité</span></h1>
-                    <p>L'application mobile ChapService vous permet de gérer efficacement vos commandes et demandes de prestations. Suivez vos commandes, validez vos prestations, et gérez vos paiements en un clic.</p>
-                    <div class="hero-buttons">
-                        <a href="#app-features" class="btn btn-primary-custom">Découvrir l'application</a>
-                    </div>
+    <header id="home" class="hero">
+        <div class="hero-grid">
+            <div class="hero-copy" data-aos="fade-up">
+                <span class="hero-tag"><i class="fas fa-bolt"></i> Application mobile</span>
+                <h1 class="font-display">Gérez vos commandes et prestations <em>en toute simplicité</em></h1>
+                <p class="hero-lead">
+                    L'application mobile ChapService vous permet de gérer efficacement vos commandes et demandes de prestations. Suivez vos commandes et l’avancement de vos prestations ; le règlement s’effectue directement avec le commerçant ou le prestataire, hors application.
+                </p>
+                <div class="hero-actions">
+                    <a href="#app-features" class="btn-cta">
+                        <span>Découvrir l'application</span>
+                        <i class="fas fa-arrow-right" style="font-size:0.85em;"></i>
+                    </a>
+                    <a href="#benefits" class="btn-cta btn-cta-outline d-none d-sm-inline-flex">Comment s'inscrire</a>
                 </div>
-                <div class="col-lg-6 hero-image" data-aos="fade-left">
-                    <div class="text-center">
-                        <img src="/Accueil (1).png" alt="Application ChapService" style="max-width: 100%; height: auto; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
-                    </div>
+            </div>
+            <div class="hero-panel" data-aos="fade-left" data-aos-delay="100">
+                <span class="hero-float-label d-none d-md-inline">Interface fluide</span>
+                <div class="hero-mock">
+                    <img src="/Accueil (1).png" alt="Application ChapService">
                 </div>
             </div>
         </div>
-    </section>
+    </header>
 
-   
-    <!-- Inscription Process Section -->
-    <section id="benefits" class="services">
-        <div class="container">
-            <div class="section-title" data-aos="fade-up">
-                <h2>Comment S'inscrire</h2>
-                <p>3 étapes simples pour accéder à l'application ChapService</p>
+    <section id="benefits" class="block-signup">
+        <div class="chap-wrap">
+            <div class="row justify-content-center text-center text-md-start">
+                <div class="col-lg-10 mx-auto text-center" data-aos="fade-up">
+                    <p class="sec-label mb-2">Parcours utilisateur</p>
+                    <h2 class="sec-title">Comment s'inscrire</h2>
+                    <p class="sec-sub mx-auto">3 étapes simples pour accéder à l'application ChapService</p>
+                </div>
             </div>
-            <div class="row">
-                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="service-card text-center">
-                        <div class="service-icon mx-auto mb-4">
-                            <i class="fas fa-user-edit"></i>
-                        </div>
-                        <h3>1. Entrez Vos Informations</h3>
+            <div class="timeline">
+                <div data-aos="fade-up" data-aos-delay="60">
+                    <div class="step-card">
+                        <div class="step-num">1</div>
+                        <h3>Entrez vos informations</h3>
                         <p>Remplissez le formulaire d'inscription avec vos informations personnelles et professionnelles. C'est rapide et sécurisé.</p>
-                        <ul class="list-unstyled mt-3">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Nom et prénom</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Email professionnel</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Numéro de téléphone</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Type d'activité</li>
+                        <ul class="list-unstyled mb-0">
+                            <li><i class="fas fa-check me-2"></i>Nom et prénom</li>
+                            <li><i class="fas fa-check me-2"></i>Email professionnel</li>
+                            <li><i class="fas fa-check me-2"></i>Numéro de téléphone</li>
+                            <li><i class="fas fa-check me-2"></i>Type d'activité</li>
                         </ul>
                     </div>
                 </div>
-                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="service-card text-center">
-                        <div class="service-icon mx-auto mb-4">
-                            <i class="fas fa-sms"></i>
-                        </div>
-                        <h3>2. Recevez Votre Code OTP</h3>
+                <div data-aos="fade-up" data-aos-delay="120">
+                    <div class="step-card">
+                        <div class="step-num">2</div>
+                        <h3>Recevez votre code OTP</h3>
                         <p>Un code de vérification vous sera envoyé par SMS pour sécuriser votre inscription et confirmer votre identité.</p>
-                        <ul class="list-unstyled mt-3">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Vérification par SMS</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Sécurité renforcée</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Code à usage unique</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Validation instantanée</li>
+                        <ul class="list-unstyled mb-0">
+                            <li><i class="fas fa-check me-2"></i>Vérification par SMS</li>
+                            <li><i class="fas fa-check me-2"></i>Sécurité renforcée</li>
+                            <li><i class="fas fa-check me-2"></i>Code à usage unique</li>
+                            <li><i class="fas fa-check me-2"></i>Validation instantanée</li>
                         </ul>
                     </div>
                 </div>
-                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="service-card text-center">
-                        <div class="service-icon mx-auto mb-4">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <h3>3. Connectez-vous à l'App</h3>
+                <div data-aos="fade-up" data-aos-delay="180">
+                    <div class="step-card">
+                        <div class="step-num">3</div>
+                        <h3>Connectez-vous à l'app</h3>
                         <p>Une fois votre compte vérifié, téléchargez l'application et connectez-vous avec vos identifiants pour commencer à l'utiliser.</p>
-                        <ul class="list-unstyled mt-3">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Téléchargement gratuit</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Connexion sécurisée</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Accès complet</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Support 24/7</li>
+                        <ul class="list-unstyled mb-0">
+                            <li><i class="fas fa-check me-2"></i>Téléchargement gratuit</li>
+                            <li><i class="fas fa-check me-2"></i>Connexion sécurisée</li>
+                            <li><i class="fas fa-check me-2"></i>Accès complet</li>
+                            <li><i class="fas fa-check me-2"></i>Support 24/7</li>
                         </ul>
                     </div>
                 </div>
             </div>
-            
-            <div class="row mt-5">
-                <div class="col-12 text-center" data-aos="fade-up">
-                    <div class="p-4 bg-light rounded-3">
-                        <h4 class="mb-3">Prêt à vous inscrire ?</h4>
-                        <p class="mb-4">Rejoignez des milliers d'utilisateurs qui utilisent déjà ChapService pour gérer leurs commandes et prestations.</p>
-                        <a href="{{ route('login') }}" class="btn btn-primary-custom btn-lg">
-                            <i class="fas fa-rocket me-2"></i>Commencer l'inscription
-                        </a>
+            <div class="cta-strip" data-aos="zoom-in" data-aos-delay="80">
+                <h4>Téléchargez l'application</h4>
+                <p>Disponible sur Google Play et sur l'App Store.</p>
+                <div class="store-row">
+                    <a href="https://play.google.com/store/apps" class="btn-store btn-store--play" target="_blank" rel="noopener noreferrer" title="Télécharger sur Google Play">
+                        <i class="fab fa-google-play" aria-hidden="true"></i>
+                        <span>Télécharger sur Google&nbsp;Play</span>
+                    </a>
+                    <a href="https://apps.apple.com/" class="btn-store btn-store--apple" target="_blank" rel="noopener noreferrer" title="Télécharger sur l'App Store">
+                        <i class="fab fa-apple" aria-hidden="true"></i>
+                        <span>Télécharger sur l'App&nbsp;Store</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="app-features" class="block-features">
+        <div class="chap-wrap">
+            <div class="text-center feat-section-head" data-aos="fade-up">
+                <p class="sec-label">Au quotidien</p>
+                <h2 class="sec-title">Fonctionnalités de l'application</h2>
+                <p class="sec-sub mx-auto">Découvrez toutes les fonctionnalités qui transforment votre gestion quotidienne</p>
+            </div>
+
+            <div class="feat-block" data-aos="fade-up">
+                <div class="feat-visual">
+                    <div class="feat-frame"><img src="/Accueil (1).png" alt="Tableau de bord"></div>
+                </div>
+                <div class="feat-copy">
+                    <div class="feat-index">01</div>
+                    <h3>Tableau de bord intuitif</h3>
+                    <p>Accédez à une vue d'ensemble complète de vos commandes et prestations en un seul coup d'œil. Notre tableau de bord moderne et responsive vous permet de visualiser rapidement toutes vos activités.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check me-2"></i>Vue d'ensemble en temps réel</li>
+                        <li><i class="fas fa-check me-2"></i>Statistiques claires et précises</li>
+                        <li><i class="fas fa-check me-2"></i>Accès rapide aux fonctionnalités</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feat-block feat-reverse" data-aos="fade-up">
+                <div class="feat-visual">
+                    <div class="feat-frame"><img src="/Panier.png" alt="Gestion des commandes"></div>
+                </div>
+                <div class="feat-copy">
+                    <div class="feat-index">02</div>
+                    <h3>Gestion des commandes simplifiée</h3>
+                    <p>Créez, modifiez et suivez vos commandes en temps réel. Notre système de gestion des commandes vous permet de gagner un temps précieux dans votre quotidien.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check me-2"></i>Création rapide des commandes</li>
+                        <li><i class="fas fa-check me-2"></i>Suivi en temps réel</li>
+                        <li><i class="fas fa-check me-2"></i>Historique complet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feat-block" data-aos="fade-up">
+                <div class="feat-visual">
+                    <div class="feat-frame"><img src="/Supermarché.png" alt="Suivi des prestations"></div>
+                </div>
+                <div class="feat-copy">
+                    <div class="feat-index">03</div>
+                    <h3>Suivi des prestations</h3>
+                    <p>Restez informé en temps réel du statut de vos prestations. Recevez des notifications instantanées à chaque étape du processus.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check me-2"></i>Notifications instantanées</li>
+                        <li><i class="fas fa-check me-2"></i>Suivi détaillé des étapes</li>
+                        <li><i class="fas fa-check me-2"></i>Validation simplifiée</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feat-block feat-reverse" data-aos="fade-up">
+                <div class="feat-visual">
+                    <div class="feat-frame"><img src="/Magasins.png" alt="Notifications"></div>
+                </div>
+                <div class="feat-copy">
+                    <div class="feat-index">04</div>
+                    <h3>Notifications intelligentes</h3>
+                    <p>Ne manquez plus aucune information importante. Notre système de notifications vous alerte uniquement sur les événements essentiels à votre activité.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check me-2"></i>Alertes personnalisables</li>
+                        <li><i class="fas fa-check me-2"></i>Notifications push</li>
+                        <li><i class="fas fa-check me-2"></i>Centre de notifications</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feat-block" data-aos="fade-up">
+                <div class="feat-visual">
+                    <div class="feat-frame"><img src="/Location de véhicules.png" alt="Règlement"></div>
+                </div>
+                <div class="feat-copy">
+                    <div class="feat-index">05</div>
+                    <h3>Règlement hors application</h3>
+                    <p>Les paiements ne transitent pas par ChapService : vous convenez du mode de règlement (espèces, mobile money, etc.) directement avec le magasin ou le prestataire, en toute transparence.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check me-2"></i>Pas de carte bancaire dans l’app</li>
+                        <li><i class="fas fa-check me-2"></i>Contact et modalités avec le professionnel</li>
+                        <li><i class="fas fa-check me-2"></i>Suivi des commandes et prestations dans l’app</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="block-testimonials">
+        <div class="chap-wrap">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <p class="sec-label">Confiance</p>
+                <h2 class="sec-title">Ce que disent nos utilisateurs</h2>
+                <p class="sec-sub mx-auto">Les retours de nos utilisateurs de l'application mobile</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="40">
+                    <div class="quote-card h-100">
+                        <div class="quote-ic"><i class="fas fa-quote-left"></i></div>
+                        <p class="text mb-0">« L'application ChapService m'a fait gagner un temps précieux ! Je peux gérer toutes mes commandes et prestations depuis mon téléphone. Interface très intuitive ! »</p>
+                        <div class="quote-avatar mt-3">JD</div>
+                        <div class="name">Jean Dupont</div>
+                        <div class="role">Utilisateur — Gestion des commandes</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="quote-card h-100">
+                        <div class="quote-ic"><i class="fas fa-quote-left"></i></div>
+                        <p class="text mb-0">« Les notifications en temps réel sont géniales ! Je suis informée immédiatement du statut de mes prestations. L'application a transformé ma façon de travailler. »</p>
+                        <div class="quote-avatar mt-3">MB</div>
+                        <div class="name">Marie Bernard</div>
+                        <div class="role">Utilisatrice — Suivi des prestations</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
+                    <div class="quote-card h-100">
+                        <div class="quote-ic"><i class="fas fa-quote-left"></i></div>
+                        <p class="text mb-0">« J’apprécie de passer mes commandes et suivre mes prestations au même endroit. Le contact avec les pros est simple. Je recommande ! »</p>
+                        <div class="quote-avatar mt-3">PL</div>
+                        <div class="name">Pierre Lefèvre</div>
+                        <div class="role">Utilisateur — Commandes &amp; prestations</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- App Features Section -->
-    <section id="app-features" class="features">
-        <div class="container">
-            <div class="section-title" data-aos="fade-up">
-                <h2>Fonctionnalités de l'Application</h2>
-                <p>Découvrez toutes les fonctionnalités qui transforment votre gestion quotidienne</p>
-            </div>
-            
-            <!-- Row 1: Image left, text right -->
-            <div class="row align-items-center mb-5" data-aos="fade-up">
-                <div class="col-lg-6" data-aos="fade-right">
-                    <img src="/Accueil (1).png" alt="Tableau de bord" class="img-fluid rounded-3 shadow-lg">
-                </div>
-                <div class="col-lg-6" data-aos="fade-left">
-                    <div class="feature-content ps-lg-5">
-                        <h3 class="mb-3">Tableau de Bord Intuitif</h3>
-                        <p class="mb-4">Accédez à une vue d'ensemble complète de vos commandes et prestations en un seul coup d'œil. Notre tableau de bord moderne et responsive vous permet de visualiser rapidement toutes vos activités.</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Vue d'ensemble en temps réel</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Statistiques claires et précises</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Accès rapide aux fonctionnalités</li>
-                        </ul>
+    <footer class="site-footer">
+        <div class="chap-wrap">
+            <div class="row g-4 g-lg-5">
+                <div class="col-lg-4">
+                    <div class="brand-line"><i class="fas fa-mobile-alt me-2" style="color: var(--orange);"></i> ChapService App</div>
+                    <p class="mb-4 pe-lg-3">L'application mobile qui révolutionne la gestion des commandes et prestations pour les professionnels.</p>
+                    <div class="social-foot">
+                        <a href="#" aria-label="App Store"><i class="fab fa-apple"></i></a>
+                        <a href="#" aria-label="Google Play"><i class="fab fa-google-play"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
-            </div>
-            
-            <!-- Row 2: Text left, image right -->
-            <div class="row align-items-center mb-5" data-aos="fade-up">
-                <div class="col-lg-6 order-lg-1 order-2" data-aos="fade-right">
-                    <div class="feature-content pe-lg-5">
-                        <h3 class="mb-3">Gestion des Commandes Simplifiée</h3>
-                        <p class="mb-4">Créez, modifiez et suivez vos commandes en temps réel. Notre système de gestion des commandes vous permet de gagner un temps précieux dans votre quotidien.</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Création rapide des commandes</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Suivi en temps réel</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Historique complet</li>
-                        </ul>
-                    </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Légal</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{{ route('legal.privacy') }}">Politique de confidentialité</a></li>
+                        <li><a href="{{ route('legal.terms') }}">Conditions d'utilisation</a></li>
+                    </ul>
                 </div>
-                <div class="col-lg-6 order-lg-2 order-1" data-aos="fade-left">
-                    <img src="/Panier.png" alt="Gestion des commandes" class="img-fluid rounded-3 shadow-lg">
-                </div>
-            </div>
-            
-            <!-- Row 3: Image left, text right -->
-            <div class="row align-items-center mb-5" data-aos="fade-up">
-                <div class="col-lg-6" data-aos="fade-right">
-                    <img src="/Supermarché.png" alt="Suivi des prestations" class="img-fluid rounded-3 shadow-lg">
-                </div>
-                <div class="col-lg-6" data-aos="fade-left">
-                    <div class="feature-content ps-lg-5">
-                        <h3 class="mb-3">Suivi des Prestations</h3>
-                        <p class="mb-4">Restez informé en temps réel du statut de vos prestations. Recevez des notifications instantanées à chaque étape du processus.</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Notifications instantanées</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Suivi détaillé des étapes</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Validation simplifiée</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Row 4: Text left, image right -->
-            <div class="row align-items-center mb-5" data-aos="fade-up">
-                <div class="col-lg-6 order-lg-1 order-2" data-aos="fade-right">
-                    <div class="feature-content pe-lg-5">
-                        <h3 class="mb-3">Notifications Intelligentes</h3>
-                        <p class="mb-4">Ne manquez plus aucune information importante. Notre système de notifications vous alerte uniquement sur les événements essentiels à votre activité.</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Alertes personnalisables</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Notifications push</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Centre de notifications</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-6 order-lg-2 order-1" data-aos="fade-left">
-                    <img src="/Magasins.png" alt="Notifications" class="img-fluid rounded-3 shadow-lg">
-                </div>
-            </div>
-            
-            <!-- Row 5: Image left, text right -->
-            <div class="row align-items-center" data-aos="fade-up">
-                <div class="col-lg-6" data-aos="fade-right">
-                    <img src="/Location de véhicules.png" alt="Paiements" class="img-fluid rounded-3 shadow-lg">
-                </div>
-                <div class="col-lg-6" data-aos="fade-left">
-                    <div class="feature-content ps-lg-5">
-                        <h3 class="mb-3">Paiements Sécurisés</h3>
-                        <p class="mb-4">Effectuez vos paiements en toute sécurité directement depuis l'application. Notre système de paiement intégré garantit la protection de vos transactions.</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Paiement sécurisé</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Multiple modes de paiement</li>
-                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Historique des transactions</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- App Testimonials Section -->
-    <section id="testimonials" class="testimonials">
-        <div class="container">
-            <div class="section-title" data-aos="fade-up">
-                <h2>Ce Que Disent Nos Utilisateurs</h2>
-                <p>Les retours de nos utilisateurs de l'application mobile</p>
-            </div>
-            <div class="row">
-                <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="testimonial-card">
-                        <div class="testimonial-avatar">JD</div>
-                        <div class="testimonial-text">
-                            "L'application ChapService m'a fait gagner un temps précieux ! Je peux gérer toutes mes commandes et prestations depuis mon téléphone. Interface très intuitive !"
-                        </div>
-                        <div class="testimonial-name">Jean Dupont</div>
-                        <div class="testimonial-role">Utilisateur - Gestion des commandes</div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="testimonial-card">
-                        <div class="testimonial-avatar">MB</div>
-                        <div class="testimonial-text">
-                            "Les notifications en temps réel sont géniales ! Je suis informée immédiatement du statut de mes prestations. L'application a transformé ma façon de travailler."
-                        </div>
-                        <div class="testimonial-name">Marie Bernard</div>
-                        <div class="testimonial-role">Utilisatrice - Suivi des prestations</div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="testimonial-card">
-                        <div class="testimonial-avatar">PL</div>
-                        <div class="testimonial-text">
-                            "La gestion des paiements depuis l'application est un vrai plus. Rapide, sécurisé et pratique. Je recommande vivement cette application !"
-                        </div>
-                        <div class="testimonial-name">Pierre Lefèvre</div>
-                        <div class="testimonial-role">Utilisateur - Paiements mobiles</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <h5><i class="fas fa-mobile-alt"></i> ChapService App</h5>
-                    <p>L'application mobile qui révolutionne la gestion des commandes et prestations pour les professionnels.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-apple"></i></a>
-                        <a href="#"><i class="fab fa-google-play"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-2 mb-4">
+                <div class="col-6 col-lg-2">
                     <h5>Fonctionnalités</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#features">Gestion des commandes</a></li>
-                        <li><a href="#features">Demandes de prestation</a></li>
-                        <li><a href="#features">Paiements sécurisés</a></li>
-                        <li><a href="#features">Notifications temps réel</a></li>
-                        <li><a href="#features">Tableau de bord</a></li>
+                        <li><a href="#app-features">Gestion des commandes</a></li>
+                        <li><a href="#app-features">Demandes de prestation</a></li>
+                        <li><a href="#app-features">Règlement avec les pros</a></li>
+                        <li><a href="#app-features">Notifications temps réel</a></li>
+                        <li><a href="#app-features">Tableau de bord</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3 mb-4">
-                    <h5>Ressources</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#">Support technique</a></li>
-                        <li><a href="#">Documentation</a></li>
-                        <li><a href="#">API</a></li>
-                        <li><a href="#">Tarifs</a></li>
-
-                    </ul>
-                </div>
-                <div class="col-lg-3 mb-4">
+                <div class="col-lg-4">
                     <h5>Support</h5>
                     <ul class="list-unstyled">
-                        <li><i class="fas fa-headset"></i> Assistance technique 24/7</li>
-                        <li><i class="fas fa-envelope"></i> support@chapservice.fr</li>
-                        <li><i class="fas fa-shield-alt"></i> Sécurité et confidentialité</li>
+                        <li><i class="fas fa-headset me-2 opacity-75"></i> Assistance technique 24/7</li>
+                        <li><i class="fas fa-envelope me-2 opacity-75"></i> Contact@servicechap.om</li>
+                        <li><i class="fas fa-shield-alt me-2 opacity-75"></i> <a href="{{ route('legal.privacy') }}">Sécurité et confidentialité</a></li>
                     </ul>
                 </div>
             </div>
-            <hr style="border-color: rgba(255,255,255,0.2); margin: 2rem 0;">
-            <div class="row">
-                <div class="col-md-6">
-                    <p>&copy; 2024 ChapService App. Tous droits réservés.</p>
-                </div>
-                <div class="col-md-6 text-end">
-                    <p>Conçu avec <i class="fas fa-heart" style="color: var(--accent-color);"></i> par ChapService</p>
-                </div>
+            <div class="foot-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+                <span>&copy; {{ date('Y') }} Service Chap. Tous droits réservés.</span>
+                <span>
+                    <a href="{{ route('legal.privacy') }}">Confidentialité</a>
+                    ·
+                    <a href="{{ route('legal.terms') }}">CGU</a>
+                </span>
             </div>
         </div>
     </footer>
 
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- AOS Animation -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
     <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 50 });
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
             anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+                var id = this.getAttribute('href');
+                if (id.length > 1) {
+                    var t = document.querySelector(id);
+                    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
                 }
             });
-        });
-
-        // Navbar background change on scroll
-        window.addEventListener('scroll', function() {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-            } else {
-                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-            }
-        });
-
-
-
-        // Add fade-in animation to elements
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
         });
     </script>
 </body>

@@ -12,6 +12,7 @@ class ServiceOffre extends Model
         'nom',
         'detail',
         'prix',
+        'remise',
         'service_id',
         'image',
         'statut',
@@ -19,6 +20,7 @@ class ServiceOffre extends Model
 
     protected $casts = [
         'prix' => 'decimal:2',
+        'remise' => 'decimal:2',
     ];
 
     public function service(): BelongsTo

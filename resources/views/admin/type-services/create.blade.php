@@ -5,12 +5,12 @@
 @section('content')
 <style>
     .page-header-form {
-        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        background: var(--ink);
         border-radius: 16px;
         padding: 30px;
         margin-bottom: 30px;
         color: white;
-        box-shadow: 0 10px 30px rgba(47, 30, 111, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
 
     .breadcrumb-custom {
@@ -31,7 +31,7 @@
     }
 
     .breadcrumb-custom a:hover {
-        color: #F75508;
+        color: var(--orange);
     }
 
     .breadcrumb-custom i {
@@ -56,13 +56,13 @@
     .header-icon {
         width: 50px;
         height: 50px;
-        background: rgba(247, 85, 8, 0.2);
+        background: rgba(242, 69, 1, 0.2);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 24px;
-        color: #F75508;
+        color: var(--orange);
     }
 
     .btn-back {
@@ -96,7 +96,7 @@
     }
 
     .form-card-header {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: var(--cream);
         padding: 24px 30px;
         border-bottom: 2px solid #e9ecef;
     }
@@ -105,7 +105,7 @@
         margin: 0;
         font-size: 20px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         display: flex;
         align-items: center;
         gap: 10px;
@@ -136,7 +136,7 @@
     .form-section-title {
         font-size: 16px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 20px;
         display: flex;
         align-items: center;
@@ -144,7 +144,7 @@
     }
 
     .form-section-title i {
-        color: #F75508;
+        color: var(--orange);
     }
 
     .form-group-modern {
@@ -153,7 +153,7 @@
 
     .form-label-modern {
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 8px;
         font-size: 14px;
         display: flex;
@@ -190,8 +190,8 @@
 
     .form-control-modern:focus {
         outline: none;
-        border-color: #F75508;
-        box-shadow: 0 0 0 4px rgba(247, 85, 8, 0.1);
+        border-color: var(--orange);
+        box-shadow: 0 0 0 4px rgba(242, 69, 1, 0.1);
         background: white;
     }
 
@@ -268,7 +268,7 @@
     }
 
     .toggle-switch input:checked + .toggle-slider {
-        background: linear-gradient(135deg, #28a745 0%, #20873a 100%);
+        background: var(--success);
     }
 
     .toggle-switch input:checked + .toggle-slider:before {
@@ -288,7 +288,7 @@
 
     .status-option:hover {
         background: white;
-        border-color: #F75508;
+        border-color: var(--orange);
     }
 
     .status-info {
@@ -305,15 +305,15 @@
         align-items: center;
         justify-content: center;
         font-size: 18px;
-        background: rgba(247, 85, 8, 0.1);
-        color: #F75508;
+        background: rgba(242, 69, 1, 0.1);
+        color: var(--orange);
     }
 
     .status-text h4 {
         margin: 0;
         font-size: 15px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
     }
 
     .status-text p {
@@ -332,7 +332,7 @@
     }
 
     .btn-submit {
-        background: linear-gradient(135deg, #F75508 0%, #e04400 100%);
+        background: var(--orange);
         color: white;
         border: none;
         padding: 14px 32px;
@@ -342,14 +342,14 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        box-shadow: 0 4px 15px rgba(247, 85, 8, 0.3);
+        box-shadow: 0 4px 15px rgba(242, 69, 1, 0.3);
         transition: all 0.3s ease;
         cursor: pointer;
     }
 
     .btn-submit:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(247, 85, 8, 0.4);
+        box-shadow: 0 6px 20px rgba(242, 69, 1, 0.4);
     }
 
     .btn-submit i {
@@ -379,7 +379,7 @@
 
     /* Tips Card */
     .tips-card {
-        background: linear-gradient(135deg, #fff9e6 0%, #fff3d4 100%);
+        background: #fff9e6;
         border: 2px solid #ffc107;
         border-radius: 12px;
         padding: 20px;
@@ -516,6 +516,8 @@
                         <span id="nomCounter">0</span> / 100 caractères
                     </div>
                 </div>
+
+                @include('admin.type-services.partials.icon-picker', ['selectedIcon' => null])
 
                 <div class="form-group-modern">
                     <label for="description" class="form-label-modern">

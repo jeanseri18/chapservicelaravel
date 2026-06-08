@@ -5,17 +5,22 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TypeServiceController;
 use App\Http\Controllers\TypeMagasinController;
+use App\Http\Controllers\MagasinController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\ServiceOffreController;
 use App\Http\Controllers\MagasinProduitController;
 use App\Http\Controllers\PrestationController;
 use App\Http\Controllers\CommandeMagasinController;
-use App\Http\Controllers\PaiementController;
+use App\Http\Controllers\AdminProfileController;
+use App\Http\Controllers\AdminUserController;
 
 // Routes publiques
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::view('/politique-confidentialite', 'legal.privacy')->name('legal.privacy');
+Route::view('/conditions-utilisation', 'legal.terms')->name('legal.terms');
 
 // Route pour le formulaire de contact
 Route::post('/contact', function (Illuminate\Http\Request $request) {
@@ -47,16 +52,34 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Routes admin protégées
-Route::middleware(['auth'])->prefix('admin')->group(function () {
+// Routes admin protégées (rôle administrateur actif uniquement)
+Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+    // Profil administrateur
+    Route::get('/profile', [AdminProfileController::class, 'edit'])->name('admin.profile.edit');
+    Route::put('/profile', [AdminProfileController::class, 'update'])->name('admin.profile.update');
+    Route::get('/profile/password', [AdminProfileController::class, 'editPassword'])->name('admin.profile.password.edit');
+    Route::put('/profile/password', [AdminProfileController::class, 'updatePassword'])->name('admin.profile.password.update');
+
+    // Comptes administrateurs
+    Route::patch('/admins/{admin}/statut', [AdminUserController::class, 'toggleStatut'])->name('admin.admins.toggle-statut');
+    Route::resource('admins', AdminUserController::class)->except(['show'])->names([
+        'index' => 'admin.admins.index',
+        'create' => 'admin.admins.create',
+        'store' => 'admin.admins.store',
+        'edit' => 'admin.admins.edit',
+        'update' => 'admin.admins.update',
+        'destroy' => 'admin.admins.destroy',
+    ]);
 
     // Types de services
     Route::get('/type-services', [TypeServiceController::class, 'index'])->name('admin.type-services.index');
     Route::get('/type-services/create', [TypeServiceController::class, 'create'])->name('admin.type-services.create');
     Route::post('/type-services', [TypeServiceController::class, 'store'])->name('admin.type-services.store');
     Route::get('/type-services/{typeService}', [TypeServiceController::class, 'show'])->name('admin.type-services.show');
+    Route::post('/type-services/{typeService}/services', [TypeServiceController::class, 'storeService'])->name('admin.type-services.services.store');
     Route::get('/type-services/{typeService}/edit', [TypeServiceController::class, 'edit'])->name('admin.type-services.edit');
     Route::put('/type-services/{typeService}', [TypeServiceController::class, 'update'])->name('admin.type-services.update');
     Route::delete('/type-services/{typeService}', [TypeServiceController::class, 'destroy'])->name('admin.type-services.destroy');
@@ -70,11 +93,21 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::put('/type-magasins/{typeMagasin}', [TypeMagasinController::class, 'update'])->name('admin.type-magasins.update');
     Route::delete('/type-magasins/{typeMagasin}', [TypeMagasinController::class, 'destroy'])->name('admin.type-magasins.destroy');
 
+    // Magasins (points de vente)
+    Route::get('/magasins', [MagasinController::class, 'index'])->name('admin.magasins.index');
+    Route::get('/magasins/create', [MagasinController::class, 'create'])->name('admin.magasins.create');
+    Route::post('/magasins', [MagasinController::class, 'store'])->name('admin.magasins.store');
+    Route::get('/magasins/{magasin}', [MagasinController::class, 'show'])->name('admin.magasins.show');
+    Route::get('/magasins/{magasin}/edit', [MagasinController::class, 'edit'])->name('admin.magasins.edit');
+    Route::put('/magasins/{magasin}', [MagasinController::class, 'update'])->name('admin.magasins.update');
+    Route::delete('/magasins/{magasin}', [MagasinController::class, 'destroy'])->name('admin.magasins.destroy');
+
     // Services
     Route::get('/services', [ServiceController::class, 'index'])->name('admin.services.index');
     Route::get('/services/create', [ServiceController::class, 'create'])->name('admin.services.create');
     Route::post('/services', [ServiceController::class, 'store'])->name('admin.services.store');
     Route::get('/services/{service}', [ServiceController::class, 'show'])->name('admin.services.show');
+    Route::post('/services/{service}/offres', [ServiceController::class, 'storeOffre'])->name('admin.services.offres.store');
     Route::get('/services/{service}/edit', [ServiceController::class, 'edit'])->name('admin.services.edit');
     Route::put('/services/{service}', [ServiceController::class, 'update'])->name('admin.services.update');
     Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->name('admin.services.destroy');
@@ -107,9 +140,4 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::get('/commandes-magasin', [CommandeMagasinController::class, 'index'])->name('admin.commandes-magasin.index');
     Route::get('/commandes-magasin/{commandeMagasin}', [CommandeMagasinController::class, 'show'])->name('admin.commandes-magasin.show');
     Route::put('/commandes-magasin/{commandeMagasin}/status', [CommandeMagasinController::class, 'updateStatus'])->name('admin.commandes-magasin.updateStatus');
-
-    // Paiements
-    Route::get('/paiements', [PaiementController::class, 'index'])->name('admin.paiements.index');
-    Route::get('/paiements/{paiement}', [PaiementController::class, 'show'])->name('admin.paiements.show');
-    Route::put('/paiements/{paiement}/status', [PaiementController::class, 'updateStatus'])->name('admin.paiements.updateStatus');
 });

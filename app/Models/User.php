@@ -6,11 +6,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -23,11 +24,40 @@ class User extends Authenticatable
         'numero',
         'adresse',
         'role',
+        'admin_role',
         'password',
         'otp_code',
         'otp_expire_at',
         'statut',
     ];
+
+    /** Rôles réservés aux comptes avec role = admin (back-office). */
+    public const ADMIN_ROLES = [
+        'super_admin',
+        'gestionnaire',
+        'lecteur',
+    ];
+
+    public static function adminRoleLabels(): array
+    {
+        return [
+            'super_admin' => 'Super administrateur',
+            'gestionnaire' => 'Gestionnaire',
+            'lecteur' => 'Lecteur (consultation)',
+        ];
+    }
+
+    public function adminRoleLabel(): string
+    {
+        $key = $this->admin_role;
+
+        return self::adminRoleLabels()[$key] ?? ($key ?: '—');
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'admin' && $this->admin_role === 'super_admin';
+    }
 
     /**
      * The attributes that should be hidden for serialization.
@@ -61,6 +91,11 @@ class User extends Authenticatable
     public function prestations()
     {
         return $this->hasMany(Prestation::class);
+    }
+
+    public function userNotifications()
+    {
+        return $this->hasMany(UserNotification::class);
     }
 
     public function paiements()

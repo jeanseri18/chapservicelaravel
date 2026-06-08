@@ -9,8 +9,15 @@ class TypeMagasinController extends Controller
 {
     public function index()
     {
-        $typeMagasins = TypeMagasin::all();
-        return view('admin.type-magasins.index', compact('typeMagasins'));
+        $perPage = config('chap.pagination.per_page', 15);
+        $typeMagasins = TypeMagasin::latest('id')->paginate($perPage);
+        $stats = [
+            'total' => TypeMagasin::count(),
+            'actifs' => TypeMagasin::where('statut', true)->count(),
+            'inactifs' => TypeMagasin::where('statut', false)->count(),
+        ];
+
+        return view('admin.type-magasins.index', compact('typeMagasins', 'stats'));
     }
 
     public function create()
@@ -34,6 +41,10 @@ class TypeMagasinController extends Controller
 
     public function show(TypeMagasin $typeMagasin)
     {
+        $typeMagasin->load(['magasins' => function ($q) {
+            $q->withCount('produits')->latest('id');
+        }]);
+
         return view('admin.type-magasins.show', compact('typeMagasin'));
     }
 
@@ -52,7 +63,7 @@ class TypeMagasinController extends Controller
 
         $typeMagasin->update($request->all());
 
-        return redirect()->route('admin.type-magasins.index')
+        return redirect()->route('admin.type-magasins.show', $typeMagasin)
             ->with('success', 'Type de magasin mis à jour avec succès.');
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,7 +15,7 @@ class MagasinProduit extends Model
         'prix',
         'quantite',
         'image',
-        'type_magasin_id',
+        'magasin_id',
         'statut',
     ];
 
@@ -23,9 +24,31 @@ class MagasinProduit extends Model
         'quantite' => 'integer',
     ];
 
-    public function typeMagasin(): BelongsTo
+    protected function image(): Attribute
     {
-        return $this->belongsTo(TypeMagasin::class);
+        return Attribute::make(
+            get: fn (?string $value) => chap_media_url($value),
+        );
+    }
+
+    protected $appends = [
+        'type_magasin_id',
+        'type_magasin',
+    ];
+
+    public function magasin(): BelongsTo
+    {
+        return $this->belongsTo(Magasin::class);
+    }
+
+    public function getTypeMagasinIdAttribute(): ?int
+    {
+        return $this->magasin?->type_magasin_id;
+    }
+
+    public function getTypeMagasinAttribute(): ?TypeMagasin
+    {
+        return $this->magasin?->typeMagasin;
     }
 
     public function commandeLignes(): HasMany

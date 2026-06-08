@@ -22,7 +22,30 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
+            $user = Auth::user();
+
+            if ($user->role !== 'admin') {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'email' => 'Accès réservé aux administrateurs.',
+                ]);
+            }
+
+            if ($user->statut !== 'actif') {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'email' => 'Ce compte est bloqué ou désactivé.',
+                ]);
+            }
+
             $request->session()->regenerate();
+
             return redirect()->intended('/admin/dashboard');
         }
 

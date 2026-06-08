@@ -21,7 +21,7 @@ class CommandeLigne extends Model
 
     public function commandeMagasin(): BelongsTo
     {
-        return $this->belongsTo(CommandesMagasin::class);
+        return $this->belongsTo(CommandesMagasin::class, 'commande_magasin_id');
     }
 
     public function produit(): BelongsTo

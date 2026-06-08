@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,6 +12,7 @@ class Service extends Model
     protected $fillable = [
         'nom',
         'detail',
+        'accroche',
         'prix',
         'est_apartir_de',
         'image',
@@ -22,6 +24,13 @@ class Service extends Model
         'est_apartir_de' => 'boolean',
         'prix' => 'decimal:2',
     ];
+
+    protected function image(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => chap_media_url($value),
+        );
+    }
 
     public function typeService(): BelongsTo
     {

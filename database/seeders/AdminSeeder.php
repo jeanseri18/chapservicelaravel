@@ -14,14 +14,17 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'nom' => 'Administrateur',
-            'email' => 'admin@chapservice.com',
-            'password' => Hash::make('password123'),
-            'numero' => '+225 0707070707',
-            'adresse' => 'Abidjan, Côte d\'Ivoire',
-            'role' => 'admin',
-            'statut' => 'actif',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@chapservice.com'],
+            [
+                'nom' => 'Administrateur',
+                'password' => Hash::make('password123'),
+                'numero' => '+225 0707070707',
+                'adresse' => 'Abidjan, Côte d\'Ivoire',
+                'role' => 'admin',
+                'admin_role' => 'super_admin',
+                'statut' => 'actif',
+            ]
+        );
     }
 }

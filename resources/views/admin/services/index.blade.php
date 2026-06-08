@@ -4,12 +4,12 @@
 
 <style>
     .page-header {
-        background: linear-gradient(135deg, #2F1E6F 0%, #1a0f3d 100%);
+        background: var(--ink);
         border-radius: 16px;
         padding: 30px;
         margin-bottom: 30px;
         color: white;
-        box-shadow: 0 10px 30px rgba(47, 30, 111, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
 
     .page-header h1 {
@@ -30,17 +30,17 @@
     .header-icon {
         width: 50px;
         height: 50px;
-        background: rgba(247, 85, 8, 0.2);
+        background: rgba(242, 69, 1, 0.2);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 24px;
-        color: #F75508;
+        color: var(--orange);
     }
 
     .btn-add-new {
-        background: linear-gradient(135deg, #F75508 0%, #e04400 100%);
+        background: var(--orange);
         color: white;
         border: none;
         padding: 12px 24px;
@@ -50,14 +50,14 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 15px rgba(247, 85, 8, 0.3);
+        box-shadow: 0 4px 15px rgba(242, 69, 1, 0.3);
         transition: all 0.3s ease;
         text-decoration: none;
     }
 
     .btn-add-new:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(247, 85, 8, 0.4);
+        box-shadow: 0 6px 20px rgba(242, 69, 1, 0.4);
         color: white;
     }
 
@@ -94,8 +94,8 @@
     }
 
     .stat-card-icon.primary {
-        background: rgba(47, 30, 111, 0.1);
-        color: #2F1E6F;
+        background: rgba(32, 36, 44, 0.08);
+        color: var(--ink);
     }
 
     .stat-card-icon.success {
@@ -111,7 +111,7 @@
     .stat-value {
         font-size: 28px;
         font-weight: 700;
-        color: #2F1E6F;
+        color: var(--ink);
         margin-bottom: 4px;
     }
 
@@ -145,7 +145,7 @@
     }
 
     .alert-custom.success {
-        background: linear-gradient(135deg, #28a745 0%, #20873a 100%);
+        background: var(--success);
         color: white;
     }
 
@@ -166,7 +166,7 @@
     }
 
     .card-header-modern {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: var(--cream);
         padding: 20px 24px;
         border-bottom: 2px solid #e9ecef;
         display: flex;
@@ -178,7 +178,7 @@
         margin: 0;
         font-size: 18px;
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
         display: flex;
         align-items: center;
         gap: 10px;
@@ -200,8 +200,8 @@
 
     .search-box input:focus {
         outline: none;
-        border-color: #F75508;
-        box-shadow: 0 0 0 3px rgba(247, 85, 8, 0.1);
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(242, 69, 1, 0.1);
     }
 
     .search-box i {
@@ -227,7 +227,7 @@
         font-size: 13px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: #2F1E6F;
+        color: var(--ink);
     }
 
     .table-modern tbody tr {
@@ -247,7 +247,7 @@
     }
 
     .id-badge {
-        background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+        background: var(--cream-dark);
         color: #495057;
         padding: 6px 12px;
         border-radius: 8px;
@@ -258,7 +258,7 @@
 
     .name-cell {
         font-weight: 600;
-        color: #2F1E6F;
+        color: var(--ink);
     }
 
     .status-badge {
@@ -272,12 +272,12 @@
     }
 
     .status-badge.active {
-        background: linear-gradient(135deg, #28a745 0%, #20873a 100%);
+        background: var(--success);
         color: white;
     }
 
     .status-badge.inactive {
-        background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+        background: #6c757d;
         color: white;
     }
 
@@ -439,45 +439,62 @@
             <div class="stat-card-icon primary">
                 <i class="fas fa-concierge-bell"></i>
             </div>
-            <div class="stat-value">{{ $services->count() }}</div>
+            <div class="stat-value">{{ $stats['total'] }}</div>
             <div class="stat-label">Total services</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-icon success">
                 <i class="fas fa-check-circle"></i>
             </div>
-            <div class="stat-value">{{ $services->where('statut', true)->count() }}</div>
+            <div class="stat-value">{{ $stats['actifs'] }}</div>
             <div class="stat-label">Services actifs</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-icon warning">
                 <i class="fas fa-pause-circle"></i>
             </div>
-            <div class="stat-value">{{ $services->where('statut', false)->count() }}</div>
+            <div class="stat-value">{{ $stats['inactifs'] }}</div>
             <div class="stat-label">Services inactifs</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-icon info">
-                <i class="fas fa-euro-sign"></i>
+                <i class="fas fa-coins"></i>
             </div>
-            <div class="stat-value">{{ number_format($services->avg('prix'), 2) }}€</div>
+            <div class="stat-value" style="font-size: 0.95rem; line-height: 1.35;">{{ chap_money_short($stats['prix_moyen']) }}</div>
             <div class="stat-label">Prix moyen</div>
         </div>
     </div>
 
     <div class="card-modern">
-        <div class="card-header-modern">
-            <h5>
+        <div class="card-header-modern flex-wrap gap-3">
+            <h5 class="mb-0">
                 <i class="fas fa-table"></i>
                 Liste des services
             </h5>
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Rechercher..." class="form-control">
+            <form method="get" action="{{ route('admin.services.index') }}" class="d-flex flex-wrap align-items-end gap-2">
+                <div>
+                    <label for="filter_type_service" class="form-label small text-muted mb-1 d-block">Catégorie (type)</label>
+                    <select name="type_service_id" id="filter_type_service" class="form-select form-select-sm" style="min-width: 220px;">
+                        <option value="">Toutes les catégories</option>
+                        @foreach($typeServices as $t)
+                            <option value="{{ $t->id }}" @selected((int) ($typeFilter ?? 0) === (int) $t->id)>{{ $t->nom }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm px-3">
+                    <i class="fas fa-filter me-1"></i> Filtrer
+                </button>
+                @if(!empty($typeFilter))
+                    <a href="{{ route('admin.services.index') }}" class="btn btn-outline-secondary btn-sm">Réinitialiser</a>
+                @endif
+            </form>
+            <div class="search-box ms-lg-auto">
+                <input type="text" id="searchInput" placeholder="Rechercher (nom, description)…" class="form-control" autocomplete="off">
                 <i class="fas fa-search"></i>
             </div>
         </div>
         <div class="table-responsive">
-            @if($services->isEmpty())
+            @if($services->total() === 0)
                 <div class="empty-state">
                     <div class="empty-state-icon">
                         <i class="fas fa-concierge-bell"></i>
@@ -503,20 +520,34 @@
                     </tr>
                     </thead>
                     <tbody>
+                        @php($prevTypeId = null)
                         @foreach($services as $service)
-                        <tr>
+                            @if($prevTypeId !== $service->type_service_id)
+                                <tr class="table-light category-separator" data-category-row="1">
+                                    <td colspan="7" class="py-2 px-3 border-bottom">
+                                        <strong class="text-dark">
+                                            <i class="fas fa-folder-open text-warning me-2"></i>
+                                            {{ $service->typeService?->nom ?? 'Catégorie #'.$service->type_service_id }}
+                                        </strong>
+                                    </td>
+                                </tr>
+                                @php($prevTypeId = $service->type_service_id)
+                            @endif
+                            @php($isActive = in_array($service->statut, ['actif', 'active'], true))
+                            @php($searchBlob = \Illuminate\Support\Str::lower(trim(($service->nom ?? '').' '.($service->detail ?? '').' '.($service->typeService->nom ?? ''))))
+                            <tr class="service-row" data-search="{{ e($searchBlob) }}">
                             <td>
                                 <span class="id-badge">#{{ $service->id }}</span>
                             </td>
                             <td class="name-cell">{{ $service->nom }}</td>
                             <td>
                                 <span style="color: #6c757d;">
-                                    {{ $service->description ? Str::limit($service->description, 50) : '-' }}
+                                    {{ $service->detail ? Str::limit($service->detail, 50) : '—' }}
                                 </span>
                             </td>
                             <td>
                                 <span class="price-badge">
-                                    {{ number_format($service->prix, 2, ',', ' ') }} €
+                                    {{ chap_money($service->prix) }}
                                 </span>
                             </td>
                             <td>
@@ -526,12 +557,12 @@
                                         {{ $service->typeService->nom }}
                                     </span>
                                 @else
-                                    <span style="color: #6c757d;">-</span>
+                                    <span style="color: #6c757d;">—</span>
                                 @endif
                             </td>
                             <td>
-                                <span class="status-badge {{ $service->statut ? 'active' : 'inactive' }}">
-                                    {{ $service->statut ? 'Actif' : 'Inactif' }}
+                                <span class="status-badge {{ $isActive ? 'active' : 'inactive' }}">
+                                    {{ $isActive ? 'Actif' : 'Inactif' }}
                                 </span>
                             </td>
                             <td>
@@ -567,18 +598,46 @@
             @endif
         </div>
     </div>
+
+    @if($services->total() > 0)
+        <div class="d-flex justify-content-center mt-4 px-2">
+            {{ $services->withQueryString()->links() }}
+        </div>
+    @endif
 </div>
 
 <script>
-    // Simple search functionality
-    document.getElementById('searchInput')?.addEventListener('keyup', function() {
-        const searchValue = this.value.toLowerCase();
-        const tableRows = document.querySelectorAll('#dataTable tbody tr');
-        
-        tableRows.forEach(row => {
-            const text = row.textContent.toLowerCase();
-            row.style.display = text.includes(searchValue) ? '' : 'none';
+    (function () {
+        const input = document.getElementById('searchInput');
+        if (!input) return;
+
+        function syncCategorySeparators() {
+            const tbody = document.querySelector('#dataTable tbody');
+            if (!tbody) return;
+            const children = Array.from(tbody.children);
+            children.forEach(function (row) {
+                if (!row.getAttribute('data-category-row')) return;
+                let sibling = row.nextElementSibling;
+                let any = false;
+                while (sibling && !sibling.getAttribute('data-category-row')) {
+                    if (sibling.classList.contains('service-row') && sibling.style.display !== 'none') {
+                        any = true;
+                        break;
+                    }
+                    sibling = sibling.nextElementSibling;
+                }
+                row.style.display = any ? '' : 'none';
+            });
+        }
+
+        input.addEventListener('keyup', function () {
+            const q = this.value.toLowerCase().trim();
+            document.querySelectorAll('#dataTable tbody tr.service-row').forEach(function (row) {
+                const blob = (row.getAttribute('data-search') || '').toLowerCase();
+                row.style.display = !q || blob.includes(q) ? '' : 'none';
+            });
+            syncCategorySeparators();
         });
-    });
+    })();
 </script>
 @endsection

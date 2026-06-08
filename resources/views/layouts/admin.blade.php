@@ -3,19 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin - ChapService')</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>@yield('title', 'Admin — ChapService')</title>
+    @include('layouts.partials.chap-admin-head')
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f8f9fa;
-            color: #333;
+        body.chap-admin-ui {
+            --cream: #ffffff;
+            --cream-dark: #e9ecef;
+            background: var(--cream);
+            min-height: 100vh;
         }
 
         .admin-layout {
@@ -23,413 +20,345 @@
             min-height: 100vh;
         }
 
-        /* Sidebar */
         .sidebar {
-            width: 260px;
-            background: linear-gradient(180deg, #2F1E6F 0%, #1a0f3d 100%);
-            color: white;
-            padding: 20px 0;
+            width: 272px;
+            background: var(--sidebar-bg);
+            color: var(--white);
+            padding: 1.25rem 0 2rem;
             position: fixed;
             height: 100vh;
             overflow-y: auto;
-            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
             transition: transform 0.3s ease;
             z-index: 1000;
         }
 
-        .sidebar::-webkit-scrollbar {
-            width: 6px;
+        .sidebar::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .sidebar::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
+        .sidebar > * { position: relative; z-index: 1; }
 
+        .sidebar::-webkit-scrollbar { width: 6px; }
+        .sidebar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); }
         .sidebar::-webkit-scrollbar-thumb {
-            background: rgba(247, 85, 8, 0.5);
+            background: rgba(242, 69, 1, 0.45);
             border-radius: 3px;
         }
 
         .sidebar-header {
-            padding: 0 20px 20px;
+            padding: 0 1.25rem 1.25rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 20px;
+            margin-bottom: 1rem;
         }
 
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #F75508 0%, #ff6b2b 100%);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 4px 12px rgba(247, 85, 8, 0.3);
         }
 
-        .sidebar-header h2 {
-            color: white;
-            font-size: 24px;
-            font-weight: 700;
-            margin: 0;
+        .logo-container img {
+            height: 48px;
+            width: auto;
+            border-radius: 10px;
         }
 
-        .sidebar-header p {
-            font-size: 13px;
-            opacity: 0.7;
-            padding-left: 52px;
-        }
+        .nav-menu { list-style: none; padding: 0.5rem 0; }
 
-        .nav-menu {
-            list-style: none;
-            padding: 10px 0;
-        }
-
-        .nav-section {
-            margin: 25px 0 10px;
-        }
+        .nav-section { margin: 1.35rem 0 0.65rem; }
 
         .nav-section h3 {
-            color: rgba(247, 85, 8, 0.9);
-            font-size: 12px;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.68rem;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            letter-spacing: 0.14em;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            padding: 0 1.25rem;
+            font-family: 'Outfit', sans-serif;
         }
 
-        .nav-section h3::before {
-            content: '';
-            width: 3px;
-            height: 12px;
-            background: #F75508;
-            border-radius: 2px;
-        }
-
-        .nav-item {
-            margin-bottom: 3px;
-        }
+        .nav-item { margin-bottom: 2px; }
 
         .nav-link {
             display: flex;
             align-items: center;
-            padding: 12px 20px;
-            color: rgba(255, 255, 255, 0.8);
+            padding: 0.7rem 1.25rem;
+            color: rgba(255, 255, 255, 0.88);
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: background 0.2s, color 0.2s;
+            border-radius: 0 10px 10px 0;
+            margin-right: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 500;
             border-left: 3px solid transparent;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-link::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 0;
-            background: rgba(247, 85, 8, 0.1);
-            transition: width 0.3s ease;
         }
 
         .nav-link:hover {
-            color: white;
-            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.08);
         }
 
-        .nav-link:hover::before {
-            width: 100%;
-        }
-
-        .nav-link:hover i {
-            transform: scale(1.1);
-            color: #F75508;
-        }
+        .nav-link:hover i { color: var(--orange); }
 
         .nav-link.active {
-            background: rgba(247, 85, 8, 0.15);
-            color: white;
-            border-left-color: #F75508;
-            font-weight: 500;
+            background: rgba(242, 69, 1, 0.18);
+            color: var(--white);
+            border-left-color: var(--orange);
+            font-weight: 600;
         }
 
-        .nav-link.active i {
-            color: #F75508;
-        }
+        .nav-link.active i { color: var(--orange); }
 
         .nav-link i {
-            margin-right: 12px;
-            width: 20px;
-            display: inline-block;
+            margin-right: 0.65rem;
+            width: 1.25rem;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: color 0.2s;
         }
 
-        /* Main Content */
         .main-content {
             flex: 1;
-            margin-left: 260px;
-            background: #f8f9fa;
+            margin-left: 272px;
+            background: var(--cream);
             transition: margin-left 0.3s ease;
+            min-height: 100vh;
         }
 
         .top-bar {
-            background: white;
-            padding: 18px 30px;
-            border-bottom: 1px solid #e9ecef;
+            background: #ffffff;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            padding: 1rem 1.75rem;
+            border-bottom: 1px solid var(--cream-dark);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
         }
 
         .top-bar-left {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 1rem;
         }
 
         .menu-toggle {
             display: none;
-            background: none;
-            border: none;
-            font-size: 24px;
-            color: #2F1E6F;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-size: 1.15rem;
+            color: var(--ink);
             cursor: pointer;
-            padding: 5px;
+            padding: 0.45rem 0.65rem;
+            transition: background 0.2s;
         }
 
-        .top-bar h1 {
-            color: #2F1E6F;
-            font-size: 26px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .breadcrumb {
-            display: flex;
-            gap: 8px;
-            font-size: 14px;
-            color: #6c757d;
-            margin-top: 5px;
-        }
-
-        .breadcrumb a {
-            color: #6c757d;
-            text-decoration: none;
-        }
-
-        .breadcrumb a:hover {
-            color: #F75508;
-        }
+        .menu-toggle:hover { background: var(--cream-dark); }
 
         .user-menu {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 1rem;
         }
 
-        .notifications {
-            position: relative;
-            cursor: pointer;
-        }
-
-        .notification-icon {
-            font-size: 20px;
-            color: #6c757d;
-            position: relative;
-        }
-
-        .notification-badge {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background: #dc3545;
-            color: white;
-            border-radius: 10px;
-            padding: 2px 6px;
-            font-size: 11px;
-            font-weight: bold;
-        }
+        .notifications { display: none; }
 
         .user-info {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            transition: background 0.3s ease;
+            gap: 0.75rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 12px;
+            transition: background 0.2s;
         }
 
-        .user-info:hover {
-            background: #f8f9fa;
-        }
+        .user-info:hover { background: rgba(32, 36, 44, 0.06); }
 
         .user-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #F75508 0%, #ff6b2b 100%);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--orange);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-weight: 600;
-            font-size: 14px;
+            color: var(--white);
+            font-size: 1rem;
         }
 
         .user-details {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 0.1rem;
         }
 
         .user-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: #2F1E6F;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink);
+            font-family: 'Outfit', sans-serif;
         }
 
         .user-role {
-            font-size: 12px;
-            color: #6c757d;
+            font-size: 0.75rem;
+            color: var(--muted);
         }
 
         .logout-btn {
-            background: linear-gradient(135deg, #F75508 0%, #e04400 100%);
-            color: white;
+            background: var(--orange);
+            color: var(--white) !important;
             border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
+            padding: 0.55rem 1.15rem;
+            border-radius: 999px;
             text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            transition: transform 0.2s, box-shadow 0.2s;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 2px 8px rgba(247, 85, 8, 0.2);
+            gap: 0.45rem;
+            box-shadow: 0 4px 16px rgba(242, 69, 1, 0.35);
         }
 
         .logout-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(247, 85, 8, 0.3);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(242, 69, 1, 0.4);
+            color: var(--white) !important;
+        }
+
+        .user-dropdown { position: relative; z-index: 200; }
+
+        .user-dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: transparent;
+            border: none;
+            padding: 0.35rem 0.65rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: left;
+        }
+
+        .user-dropdown-trigger:hover,
+        .user-dropdown-trigger:focus-visible,
+        .user-dropdown-trigger.show {
+            background: rgba(32, 36, 44, 0.06);
+            outline: none;
+        }
+
+        .user-dropdown-trigger.dropdown-toggle::after { display: none; }
+
+        .user-dropdown-trigger .caret-icon {
+            color: var(--muted);
+            font-size: 0.7rem;
+            margin-left: 0.15rem;
+        }
+
+        .chap-user-dropdown {
+            min-width: 220px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            padding: 0.4rem;
+            margin-top: 0.5rem !important;
+        }
+
+        .chap-user-dropdown .dropdown-item {
+            border-radius: 10px;
+            padding: 0.55rem 0.85rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .chap-user-dropdown .dropdown-item:hover {
+            background: rgba(242, 69, 1, 0.1);
+            color: var(--ink);
+        }
+
+        .chap-user-dropdown .dropdown-item i {
+            width: 1.1rem;
+            text-align: center;
+            color: var(--orange);
+        }
+
+        .chap-user-dropdown .dropdown-item.text-danger i { color: #dc3545; }
+
+        .chap-user-dropdown .dropdown-divider {
+            margin: 0.35rem 0;
+            border-color: var(--line);
+        }
+
+        .chap-user-dropdown form { margin: 0; }
+
+        .chap-user-dropdown button.dropdown-item {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
         }
 
         .content {
-            padding: 30px;
-            animation: fadeIn 0.3s ease;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            animation: chapFadeIn 0.35s ease;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        @keyframes chapFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Mobile Overlay */
         .sidebar-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
+            inset: 0;
+            background: rgba(32, 36, 44, 0.35);
             z-index: 999;
+            backdrop-filter: blur(2px);
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
-            .sidebar {
-                transform: translateX(-100%);
-            }
-
-            .sidebar.open {
-                transform: translateX(0);
-            }
-
-            .sidebar-overlay.active {
-                display: block;
-            }
-
-            .main-content {
-                margin-left: 0;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .top-bar h1 {
-                font-size: 20px;
-            }
-
-            .user-details {
-                display: none;
-            }
-
-            .content {
-                padding: 20px 15px;
-            }
-
-            .breadcrumb {
-                display: none;
-            }
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; }
+            .main-content { margin-left: 0; }
+            .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+            .user-details { display: none; }
         }
 
         @media (max-width: 480px) {
-            .top-bar {
-                padding: 15px;
-            }
-
-            .logout-btn span {
-                display: none;
-            }
-
-            .notifications {
-                display: none;
-            }
+            .top-bar { padding: 0.85rem 1rem; }
+            .logout-btn span { display: none; }
+            .logout-btn { padding: 0.55rem 0.85rem; }
+            .user-dropdown-trigger .caret-icon { display: none; }
         }
     </style>
+    @stack('styles')
 </head>
-<body>
+<body class="chap-admin-ui">
     <div class="admin-layout">
-        <!-- Overlay for mobile -->
         <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-        <!-- Sidebar -->
         <nav class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-container">
-            
-                    <h2>ChapService</h2>
-                                  
-
+                    <img src="/logo.png" alt="ChapService">
                 </div>
             </div>
 
@@ -441,18 +370,22 @@
                 </li>
 
                 <div class="nav-section">
-                    <h3>Gestion des contenus</h3>
+                    <h3>Administration</h3>
+                </div>
+
+                <li class="nav-item">
+                    <a href="{{ route('admin.admins.index') }}" class="nav-link {{ request()->routeIs('admin.admins.*') ? 'active' : '' }}">
+                        <i class="fas fa-user-shield"></i> Administrateurs
+                    </a>
+                </li>
+
+                <div class="nav-section">
+                    <h3>Services</h3>
                 </div>
 
                 <li class="nav-item">
                     <a href="{{ route('admin.type-services.index') }}" class="nav-link {{ request()->routeIs('admin.type-services.*') ? 'active' : '' }}">
                         <i class="fas fa-tags"></i> Types de services
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('admin.type-magasins.index') }}" class="nav-link {{ request()->routeIs('admin.type-magasins.*') ? 'active' : '' }}">
-                        <i class="fas fa-store"></i> Types de magasins
                     </a>
                 </li>
 
@@ -468,6 +401,22 @@
                     </a>
                 </li>
 
+                <div class="nav-section">
+                    <h3>Magasins</h3>
+                </div>
+
+                <li class="nav-item">
+                    <a href="{{ route('admin.type-magasins.index') }}" class="nav-link {{ request()->routeIs('admin.type-magasins.*') ? 'active' : '' }}">
+                        <i class="fas fa-store"></i> Types de magasins
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('admin.magasins.index') }}" class="nav-link {{ request()->routeIs('admin.magasins.*') ? 'active' : '' }}">
+                        <i class="fas fa-building"></i> Magasins
+                    </a>
+                </li>
+
                 <li class="nav-item">
                     <a href="{{ route('admin.magasin-produits.index') }}" class="nav-link {{ request()->routeIs('admin.magasin-produits.*') ? 'active' : '' }}">
                         <i class="fas fa-box"></i> Produits magasin
@@ -475,7 +424,7 @@
                 </li>
 
                 <div class="nav-section">
-                    <h3>Gestion des opérations</h3>
+                    <h3>Opérations</h3>
                 </div>
 
                 <li class="nav-item">
@@ -489,45 +438,58 @@
                         <i class="fas fa-shopping-cart"></i> Commandes magasin
                     </a>
                 </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('admin.paiements.index') }}" class="nav-link {{ request()->routeIs('admin.paiements.*') ? 'active' : '' }}">
-                        <i class="fas fa-credit-card"></i> Paiements
-                    </a>
-                </li>
             </ul>
         </nav>
 
-        <!-- Main Content -->
         <main class="main-content">
             <header class="top-bar">
                 <div class="top-bar-left">
-                    <button class="menu-toggle" onclick="toggleSidebar()">
+                    <button type="button" class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">
                         <i class="fas fa-bars"></i>
                     </button>
-                    <div>
-                        <!-- <h1>@yield('page-title', 'Tableau de bord')</h1> -->
-                    </div>
                 </div>
+                @php
+                    $authUser = auth()->user();
+                    $roleLabel = $authUser && $authUser->role === 'admin'
+                        ? $authUser->adminRoleLabel()
+                        : 'Client';
+                @endphp
                 <div class="user-menu">
-
-                    <div class="user-info">
-                        <div class="user-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="user-details">
-                            <span class="user-name">Admin</span>
-                            <span class="user-role">Administrateur</span>
-                        </div>
-                    </div>
-
-                    <form method="POST" action="{{ route('logout') }}" style="display: inline;">
-                        @csrf
-                        <button type="submit" class="logout-btn">
-                            <i class="fas fa-sign-out-alt"></i>
-                            <span>Déconnexion</span>
+                    <div class="dropdown user-dropdown">
+                        <button type="button" class="dropdown-toggle user-dropdown-trigger"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false" aria-label="Menu compte">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-details">
+                                <span class="user-name">{{ $authUser?->nom ?? 'Compte' }}</span>
+                                <span class="user-role">{{ $roleLabel }}</span>
+                            </div>
+                            <i class="fas fa-chevron-down caret-icon" aria-hidden="true"></i>
                         </button>
-                    </form>
+                        <ul class="dropdown-menu dropdown-menu-end chap-user-dropdown">
+                            <li>
+                                <a class="dropdown-item" href="{{ route('admin.profile.edit') }}">
+                                    <i class="fas fa-user-edit me-2"></i> Modifier le profil
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('admin.profile.password.edit') }}">
+                                    <i class="fas fa-key me-2"></i> Mot de passe
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="fas fa-sign-out-alt me-2"></i> Déconnexion
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </header>
 
@@ -537,30 +499,68 @@
         </main>
     </div>
 
+    <style>
+        /* En-têtes admin : bleu marque (#2F1E6F) au lieu du noir (--ink) défini dans les vues */
+        body.chap-admin-ui .page-header,
+        body.chap-admin-ui .page-header-form,
+        body.chap-admin-ui .page-header-detail {
+            background: var(--bleu) !important;
+            color: #fff !important;
+        }
+        body.chap-admin-ui .page-header h1,
+        body.chap-admin-ui .page-header-form h1,
+        body.chap-admin-ui .page-header-detail h1 {
+            color: #fff !important;
+        }
+        body.chap-admin-ui .page-header p,
+        body.chap-admin-ui .page-header-form p,
+        body.chap-admin-ui .page-header-detail p {
+            color: rgba(255, 255, 255, 0.92) !important;
+        }
+        body.chap-admin-ui .page-header-form .breadcrumb-custom,
+        body.chap-admin-ui .page-header-form .breadcrumb-custom a,
+        body.chap-admin-ui .page-header-detail .breadcrumb-custom a {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+        body.chap-admin-ui .page-header-form .breadcrumb-custom span {
+            color: rgba(255, 255, 255, 0.75) !important;
+        }
+        body.chap-admin-ui .profile-page .profile-card-header,
+        body.chap-admin-ui .card-header-modern {
+            background: var(--bleu) !important;
+        }
+        body.chap-admin-ui .btn-modern-primary {
+            background: var(--bleu) !important;
+            border-color: transparent !important;
+            color: #fff !important;
+        }
+        body.chap-admin-ui .btn-modern-primary:hover {
+            background: var(--bleu-light) !important;
+            color: #fff !important;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.querySelector('.sidebar-overlay');
-            sidebar.classList.toggle('open');
-            overlay.classList.toggle('active');
+            document.getElementById('sidebar').classList.toggle('open');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
         }
 
-        // Close sidebar when clicking on a link on mobile
         if (window.innerWidth <= 768) {
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', () => {
+            document.querySelectorAll('.nav-link').forEach(function (link) {
+                link.addEventListener('click', function () {
                     toggleSidebar();
                 });
             });
         }
 
-        // Close sidebar on window resize
-        window.addEventListener('resize', () => {
+        window.addEventListener('resize', function () {
             if (window.innerWidth > 768) {
                 document.getElementById('sidebar').classList.remove('open');
                 document.querySelector('.sidebar-overlay').classList.remove('active');
             }
         });
     </script>
+    @stack('scripts')
 </body>
 </html>
